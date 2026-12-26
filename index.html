@@ -3,60 +3,133 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<meta name="theme-color" content="#0f1e36">
+<meta name="theme-color" content="#0F2342">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Guía París 2027 — Ronald &amp; Andreina</title>
 <style>
 :root{
-  --navy:#0f1e36;--navy2:#1b3256;--gold:#c9a227;--gold-bg:#fdf8e8;
-  --bg:#f7f5f0;--card:#ffffff;--txt:#1a202c;--muted:#5a6577;--bd:#e2dfd7;
-  --ok:#15803d;--ok-bg:#dcfce7;--warn:#b45309;--warn-bg:#fef3c7;
-  --err:#b91c1c;--err-bg:#fee2e2;--info:#1d4ed8;--info-bg:#dbeafe;
-  --sh:0 2px 8px rgba(15,30,54,.06);--r:14px;--rsm:10px;
+  --navy:#111827;
+  --navy2:#1E3A8A;
+  --indigo:#4338CA;
+  --gold:#F59E0B;
+  --gold-light:#FDE68A;
+  --gold-bg:#FFFBEB;
+  --paris:#2563EB;
+  --paris-bg:#EFF6FF;
+  --pink:#EC4899;
+  --pink-bg:#FDF2F8;
+  --bg:#F2F4F8;
+  --card:#FFFFFF;
+  --card-glass:rgba(255,255,255,0.82);
+  --txt:#0F172A;
+  --muted:#64748B;
+  --bd:#E2E8F0;
+  --ok:#10B981;
+  --ok-bg:#ECFDF5;
+  --warn:#F59E0B;
+  --warn-bg:#FFFBEB;
+  --err:#EF4444;
+  --err-bg:#FEF2F2;
+  --info:#2563EB;
+  --info-bg:#EFF6FF;
+  --sh:0 10px 25px -5px rgba(15,23,42,0.06), 0 4px 10px -4px rgba(15,23,42,0.04);
+  --sh-lg:0 24px 48px -12px rgba(15,23,42,0.28);
+  --r:20px;
+  --rsm:14px;
 }
 html.dark{
-  --bg:#0b1220;--card:#131d31;--txt:#f1f5f9;--muted:#94a3b8;--bd:#24324d;
-  --gold-bg:#2a2414;--ok-bg:#0d2e1c;--warn-bg:#33230a;--err-bg:#381214;--info-bg:#13254a;
-  --sh:0 2px 10px rgba(0,0,0,.35);
+  --navy:#0F172A;
+  --navy2:#1E3A8A;
+  --indigo:#3730A3;
+  --gold:#FBBF24;
+  --gold-light:#FDE68A;
+  --gold-bg:#29200A;
+  --paris:#60A5FA;
+  --paris-bg:#12203A;
+  --pink:#F472B6;
+  --pink-bg:#2D1323;
+  --bg:#090B10;
+  --card:#131722;
+  --card-glass:rgba(19,23,34,0.82);
+  --txt:#F8FAFC;
+  --muted:#94A3B8;
+  --bd:#22293B;
+  --ok:#34D399;
+  --ok-bg:#0A2920;
+  --warn:#FBBF24;
+  --warn-bg:#29200A;
+  --err:#F87171;
+  --err-bg:#2F1316;
+  --info:#60A5FA;
+  --info-bg:#12203A;
+  --sh:0 12px 28px -6px rgba(0,0,0,0.55);
+  --sh-lg:0 24px 52px -12px rgba(0,0,0,0.75);
 }
 *,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;padding:0;background:var(--bg);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.4;overflow-x:hidden;width:100%}
-body{padding-bottom:78px;min-height:100vh}
+html,body{
+  margin:0;padding:0;background:var(--bg);color:var(--txt);
+  font-family:"Inter",-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  line-height:1.45;overflow-x:hidden;width:100%;-webkit-font-smoothing:antialiased;
+}
+body{padding-bottom:calc(112px + env(safe-area-inset-bottom,0px));min-height:100vh}
 a{color:inherit;text-decoration:none}
-button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit;padding:0}
+button{
+  font-family:inherit;cursor:pointer;border:none;background:none;color:inherit;padding:0;
+  transition:transform .15s cubic-bezier(.16,1,.3,1),opacity .15s ease,background-color .15s ease,box-shadow .15s ease;
+}
+button:active{transform:scale(.95)}
 input,select,textarea{
   font-family:inherit;font-size:16px !important;color:var(--txt);background:var(--bg);
-  border:1.5px solid var(--bd);border-radius:var(--rsm);padding:10px 12px;width:100%;
-  min-width:0;outline:none;transition:border-color .15s;
+  border:1.5px solid var(--bd);border-radius:var(--rsm);padding:11px 13px;width:100%;
+  min-width:0;outline:none;transition:border-color .15s ease,box-shadow .15s ease,background-color .15s ease;
 }
-input:focus,select:focus,textarea:focus{border-color:var(--gold)}
-textarea{resize:vertical;min-height:64px}
+input:focus,select:focus,textarea:focus{
+  border-color:var(--paris);background:var(--card);
+  box-shadow:0 0 0 3px rgba(37,99,235,0.2);
+}
+textarea{resize:vertical;min-height:72px}
+
+/* Cabecera Hero vibrante */
 .hdr{
-  position:sticky;top:0;z-index:40;background:var(--navy);color:#fff;
-  padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;
-  box-shadow:0 2px 10px rgba(0,0,0,.2);
+  position:sticky;top:0;z-index:40;
+  background:linear-gradient(135deg,#111827 0%,#1E3A8A 55%,#4338CA 100%);
+  color:#fff;padding:13px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;
+  border-bottom-left-radius:24px;border-bottom-right-radius:24px;
+  box-shadow:0 12px 28px -8px rgba(30,58,138,0.45);
 }
 .hdr-t{min-width:0}
-.hdr-t h1{margin:0;font-size:16px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.hdr-t p{margin:1px 0 0;font-size:11px;color:#e2d4a5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hdr-t h1{margin:0;font-size:17.5px;font-weight:800;letter-spacing:-0.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hdr-t p{margin:2px 0 0;font-size:11.5px;color:var(--gold-light);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .icon-btn{
-  width:38px;height:38px;border-radius:10px;background:rgba(255,255,255,.12);
-  color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;
+  width:44px;height:44px;border-radius:14px;background:rgba(255,255,255,0.16);
+  border:1px solid rgba(255,255,255,0.22);
+  color:#fff;display:flex;align-items:center;justify-content:center;font-size:19px;flex-shrink:0;
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
 }
-.main{max-width:680px;margin:0 auto;padding:12px 12px 24px;width:100%;min-width:0}
+
+.main{max-width:680px;margin:0 auto;padding:14px 12px 28px;width:100%;min-width:0}
 .tab{display:none;min-width:0}
-.tab.active{display:block}
+.tab.active{display:block;animation:fadeUp .25s cubic-bezier(.16,1,.3,1)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes popIn{from{opacity:0;transform:scale(.94) translateY(10px)}to{opacity:1;transform:scale(1) translateY(0)}}
+
+/* Tarjetas Bento Grid */
 .card{
   background:var(--card);border:1px solid var(--bd);border-radius:var(--r);
-  padding:13px;margin-bottom:12px;box-shadow:var(--sh);min-width:0;max-width:100%;
+  padding:15px;margin-bottom:12px;box-shadow:var(--sh);min-width:0;max-width:100%;
+  transition:border-color .15s ease,transform .15s ease,box-shadow .15s ease;
 }
-.card.gold{background:var(--gold-bg);border-color:rgba(201,162,39,.45)}
-.card.navy{background:var(--navy);color:#fff;border-color:var(--navy2)}
-.card.err{background:var(--err-bg);border-color:rgba(185,28,28,.35)}
-.card.ok{background:var(--ok-bg);border-color:rgba(21,128,61,.35)}
-.ct{font-size:15px;font-weight:800;margin:0 0 8px;display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
-.st{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:var(--gold);margin:14px 0 8px}
+.card.gold{background:var(--gold-bg);border-color:rgba(245,158,11,0.4)}
+.card.navy{
+  background:linear-gradient(135deg,#111827 0%,#1E3A8A 55%,#4338CA 100%);
+  color:#fff;border-color:rgba(255,255,255,0.14);
+  box-shadow:0 14px 32px -10px rgba(30,58,138,0.42);
+}
+.card.err{background:var(--err-bg);border-color:rgba(239,68,68,0.35)}
+.ct{font-size:15.5px;font-weight:800;margin:0 0 9px;display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0;letter-spacing:-0.015em}
+.st{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:0.06em;color:var(--paris);margin:14px 0 8px}
+
 .row{display:flex;align-items:center;gap:8px;min-width:0;flex-wrap:wrap}
 .row.nw{flex-wrap:nowrap}
 .btw{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
@@ -65,118 +138,235 @@ textarea{resize:vertical;min-height:64px}
 .g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;min-width:0}
 .g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;min-width:0}
 .mt4{margin-top:4px}.mt8{margin-top:8px}.mt12{margin-top:12px}.mb6{margin-bottom:6px}.mb8{margin-bottom:8px}
-.xs{font-size:11.5px}.sm{font-size:13px}.md{font-size:14.5px}.lg{font-size:17px}
+.xs{font-size:11.5px}.sm{font-size:13px}.md{font-size:14.5px}.lg{font-size:18px}
 .b{font-weight:700}.eb{font-weight:800}.muted{color:var(--muted)}.tc{text-align:center}.tr{text-align:right}
 .wrap{overflow-wrap:anywhere;word-break:break-word;min-width:0}
+
+/* Botones táctiles cómodos */
 .btn{
   display:inline-flex;align-items:center;justify-content:center;gap:6px;
-  padding:9px 12px;border-radius:var(--rsm);font-size:13px;font-weight:700;
-  background:var(--bg);border:1px solid var(--bd);color:var(--txt);min-height:38px;
+  padding:10px 14px;border-radius:var(--rsm);font-size:13px;font-weight:700;
+  background:var(--bg);border:1px solid var(--bd);color:var(--txt);min-height:44px;
   text-align:center;line-height:1.2;max-width:100%;
 }
-.btn.sm{padding:6px 10px;font-size:12px;min-height:32px}
-.btn.pri{background:var(--navy);color:#fff;border-color:var(--navy)}
-.btn.gold{background:var(--gold);color:#0f1e36;border-color:var(--gold)}
-.btn.err{background:var(--err);color:#fff;border-color:var(--err)}
-.btn.ok{background:var(--ok);color:#fff;border-color:var(--ok)}
-.btn.full{width:100%}
-.clock-box{
-  background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16);
-  border-radius:12px;padding:10px 8px;text-align:center;min-width:0;overflow:hidden;
+.btn.sm{padding:8px 11px;font-size:12px;min-height:38px}
+.btn.touch{min-height:46px;min-width:44px;padding:10px 14px}
+.btn.pri{
+  background:linear-gradient(135deg,#2563EB,#4338CA);
+  color:#fff;border-color:transparent;
+  box-shadow:0 6px 16px -4px rgba(37,99,235,0.42);
 }
-.clock-lbl{font-size:11px;font-weight:700;opacity:.92;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.clock-time{font-size:clamp(1.05rem,5vw,1.55rem);font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap;line-height:1.15;margin-top:3px;letter-spacing:-.02em}
-.clock-sec{font-size:.58em;font-weight:700;opacity:.82;margin-left:1px}
-.clock-dt{font-size:10.5px;opacity:.82;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.cd-num{font-size:clamp(1.2rem,5vw,1.6rem);font-weight:900;color:var(--gold);font-variant-numeric:tabular-nums;line-height:1.1}
-.cd-lbl{font-size:10px;text-transform:uppercase;opacity:.85;margin-top:2px}
-.pills{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.btn.gold{
+  background:linear-gradient(135deg,#FBBF24,#F59E0B);
+  color:#111827;border-color:transparent;font-weight:800;
+  box-shadow:0 6px 16px -4px rgba(245,158,11,0.45);
+}
+.btn.err{
+  background:linear-gradient(135deg,#EF4444,#DC2626);
+  color:#fff;border-color:transparent;
+  box-shadow:0 6px 16px -4px rgba(239,68,68,0.4);
+}
+.btn.ok{
+  background:linear-gradient(135deg,#10B981,#059669);
+  color:#fff;border-color:transparent;
+  box-shadow:0 6px 16px -4px rgba(16,185,129,0.4);
+}
+.btn.full{width:100%}
+
+/* Control segmentado (Gastos) */
+.seg{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;
+  background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:5px;margin-bottom:12px;
+  box-shadow:var(--sh);
+}
+.seg button{
+  padding:10px 4px;border-radius:13px;font-size:12.5px;font-weight:800;color:var(--muted);min-width:0;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:44px;
+}
+.seg button.active{
+  background:linear-gradient(135deg,#2563EB,#4338CA);color:#fff;
+  box-shadow:0 4px 12px -2px rgba(37,99,235,0.4);
+}
+
+/* Doble reloj de vidrio translúcido */
+.clock-box{
+  background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.22);
+  border-radius:16px;padding:12px 6px;text-align:center;min-width:0;overflow:hidden;
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+}
+.clock-lbl{font-size:11px;font-weight:700;opacity:.94;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.clock-time{
+  font-size:clamp(1.05rem,5.2vw,1.65rem);font-weight:800;font-variant-numeric:tabular-nums;
+  white-space:nowrap;line-height:1.15;margin-top:4px;letter-spacing:-0.02em;
+}
+.clock-sec{font-size:.56em;font-weight:700;opacity:.84;margin-left:1px}
+.clock-dt{font-size:10.5px;opacity:.85;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cd-num{font-size:clamp(1.25rem,4.8vw,1.65rem);font-weight:900;color:var(--gold-light);font-variant-numeric:tabular-nums;line-height:1.1}
+.cd-lbl{font-size:10px;text-transform:uppercase;letter-spacing:.06em;opacity:.86;margin-top:3px}
+
+/* Pills y selector de días */
+.pills{display:flex;gap:7px;overflow-x:auto;padding-bottom:6px;margin-bottom:8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .pills::-webkit-scrollbar{display:none}
 .pill{
-  flex-shrink:0;padding:7px 12px;border-radius:999px;font-size:12.5px;font-weight:700;
-  background:var(--card);border:1px solid var(--bd);color:var(--txt);
+  flex-shrink:0;padding:10px 15px;min-height:44px;border-radius:999px;font-size:12.5px;font-weight:700;
+  background:var(--card);border:1px solid var(--bd);color:var(--txt);display:inline-flex;align-items:center;
+  box-shadow:0 3px 10px -2px rgba(15,23,42,0.06);
 }
-.pill.active{background:var(--navy);color:#fff;border-color:var(--navy)}
-html.dark .pill.active{background:var(--gold);color:#0f1e36;border-color:var(--gold)}
+.pill.active{
+  background:linear-gradient(135deg,#2563EB,#4338CA);color:#fff;border-color:transparent;
+  box-shadow:0 6px 14px -3px rgba(37,99,235,0.45);
+}
+
+/* Insignias vibrantes */
 .badge{
   display:inline-flex;align-items:center;justify-content:center;gap:4px;
-  padding:2px 8px;border-radius:999px;font-size:11px;font-weight:800;line-height:1.35;white-space:nowrap;
+  padding:4px 9px;border-radius:999px;font-size:11px;font-weight:800;line-height:1.3;white-space:nowrap;
 }
 .b-inc{background:var(--ok-bg);color:var(--ok)}
-.b-sep{background:var(--warn-bg);color:var(--warn)}
-.b-menu{background:var(--info-bg);color:var(--info)}
+.b-sep{background:var(--pink-bg);color:var(--pink)}
+.b-menu{background:var(--paris-bg);color:var(--paris)}
 .mb{
   display:inline-flex;align-items:center;justify-content:center;
   min-width:22px;height:22px;padding:0 5px;border-radius:50%;
   font-size:11px;font-weight:900;line-height:1;vertical-align:middle;margin:0 1px;
+  box-shadow:0 2px 5px rgba(0,0,0,0.2);
 }
 .rb{
   display:inline-flex;align-items:center;justify-content:center;
   height:21px;padding:0 6px;border-radius:6px;
   font-size:10.5px;font-weight:900;line-height:1;vertical-align:middle;margin:0 1px;
+  box-shadow:0 2px 5px rgba(0,0,0,0.2);
 }
-.steps{margin:8px 0 0;padding-left:19px;font-size:13px}
-.steps li{margin-bottom:5px}
-.bar{height:9px;background:var(--bd);border-radius:999px;overflow:hidden;width:100%}
-.bar-f{height:100%;background:var(--gold);border-radius:999px;transition:width .25s}
-.bar-f.ok{background:var(--ok)}.bar-f.err{background:var(--err)}
-.chk-item{
-  display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-bottom:1px solid var(--bd);min-width:0;
-}
+.steps{margin:10px 0 0;padding-left:19px;font-size:13.5px}
+.steps li{margin-bottom:8px;line-height:1.45}
+
+/* Barras de progreso */
+.bar{height:10px;background:var(--bd);border-radius:999px;overflow:hidden;width:100%}
+.bar-f{height:100%;background:linear-gradient(90deg,#F59E0B,#FDE68A);border-radius:999px;transition:width .35s cubic-bezier(.16,1,.3,1)}
+.bar-f.ok{background:linear-gradient(90deg,#10B981,#34D399)}
+.bar-f.err{background:linear-gradient(90deg,#EF4444,#F87171)}
+
+/* Checklist y filas */
+.chk-item{display:flex;align-items:flex-start;gap:10px;padding:11px 0;border-bottom:1px solid var(--bd);min-width:0}
 .chk-item:last-child{border-bottom:none}
 .chk-box{
-  width:22px;height:22px;border-radius:6px;border:2px solid var(--bd);flex-shrink:0;
-  display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;margin-top:1px;
+  width:28px;height:28px;min-width:28px;min-height:28px;border-radius:9px;border:2px solid var(--bd);flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:900;margin-top:1px;
+  background:var(--bg);
 }
 .chk-box.on{background:var(--ok);border-color:var(--ok);color:#fff}
-.done-t{text-decoration:line-through;opacity:.6}
-.fr-card{font-size:19.5px;font-weight:800;color:var(--navy);line-height:1.25;overflow-wrap:anywhere}
-html.dark .fr-card{color:#fff}
-.fr-huge{font-size:clamp(1.7rem,6.5vw,2.2rem);font-weight:900;color:var(--navy);line-height:1.2;text-align:center;overflow-wrap:break-word;margin:14px 0}
-html.dark .fr-huge{color:#fff}
+.done-t{text-decoration:line-through;opacity:.56}
+
+/* Frases */
+.fr-card{font-size:18px;font-weight:800;color:var(--txt);line-height:1.28;overflow-wrap:anywhere}
+.fr-huge{
+  font-size:clamp(1.45rem,5.5vw,2.05rem);font-weight:900;color:var(--txt);
+  line-height:1.25;text-align:center;overflow-wrap:break-word;margin:16px 0;
+}
+
+/* Barra inferior FLOTANTE tipo píldora (Floating Dock) */
 .nav{
-  position:fixed;bottom:0;left:0;right:0;z-index:45;background:var(--card);
-  border-top:1px solid var(--bd);display:grid;grid-template-columns:repeat(6,minmax(0,1fr));
-  padding:4px 2px calc(4px + env(safe-area-inset-bottom,0px));box-shadow:0 -2px 10px rgba(0,0,0,.06);
+  position:fixed;bottom:max(10px,env(safe-area-inset-bottom,10px));left:10px;right:10px;z-index:45;
+  max-width:660px;margin:0 auto;
+  background:var(--card-glass);
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  border:1px solid var(--bd);border-radius:24px;
+  display:grid;grid-template-columns:repeat(6,minmax(0,1fr));
+  padding:5px;gap:2px;
+  box-shadow:0 16px 36px -8px rgba(15,23,42,0.22);
 }
 .nb{
   display:flex;flex-direction:column;align-items:center;justify-content:center;
-  padding:5px 2px;font-size:10px;font-weight:700;color:var(--muted);min-width:0;border-radius:8px;
+  padding:6px 2px;min-height:62px;height:62px;font-size:11px;font-weight:700;color:var(--muted);
+  min-width:0;border-radius:18px;
 }
-.nb span.ic{font-size:18px;line-height:1.1;margin-bottom:2px}
+.nb span.ic{font-size:21px;line-height:1.15;margin-bottom:2px}
 .nb span.lb{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-.nb.active{color:var(--navy)}
-html.dark .nb.active{color:var(--gold)}
+.nb.active{
+  color:#fff;
+  background:linear-gradient(135deg,#2563EB,#4338CA);
+  font-weight:800;
+  box-shadow:0 6px 14px -3px rgba(37,99,235,0.45);
+}
+
+/* Modales flotantes */
 .modal-bg{
-  position:fixed;inset:0;z-index:60;background:rgba(10,16,28,.72);
-  display:none;align-items:center;justify-content:center;padding:14px;
+  position:fixed;inset:0;z-index:60;background:rgba(9,11,16,0.7);
+  display:none;align-items:center;justify-content:center;padding:12px;
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
 }
 .modal-bg.open{display:flex}
 .modal{
-  background:var(--card);border:1px solid var(--bd);border-radius:16px;
-  width:100%;max-width:460px;max-height:90vh;overflow-y:auto;padding:16px;min-width:0;
+  background:var(--card);border:1px solid var(--bd);border-radius:24px;
+  width:100%;max-width:490px;max-height:88vh;overflow-y:auto;padding:18px;min-width:0;
+  box-shadow:var(--sh-lg);animation:popIn .22s cubic-bezier(.16,1,.3,1);
 }
+
+/* Toast */
 .toast{
-  position:fixed;left:50%;bottom:84px;transform:translateX(-50%) translateY(20px);
-  z-index:80;background:#0f1e36;color:#fff;padding:10px 14px;border-radius:12px;
+  position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(20px);
+  z-index:80;background:#111827;color:#fff;padding:11px 16px;border-radius:16px;
   font-size:13px;font-weight:700;display:flex;align-items:center;gap:10px;
-  box-shadow:0 6px 20px rgba(0,0,0,.3);opacity:0;pointer-events:none;transition:all .2s;
-  max-width:calc(100vw - 24px);
+  box-shadow:0 12px 28px rgba(0,0,0,0.35);opacity:0;pointer-events:none;transition:all .22s ease;
+  max-width:calc(100vw - 24px);border:1px solid rgba(255,255,255,0.14);
 }
 .toast.show{opacity:1;pointer-events:auto;transform:translateX(-50%) translateY(0)}
+
 .tbl{width:100%;border-collapse:collapse;font-size:12px}
-.tbl th,.tbl td{border:1px solid var(--bd);padding:6px 5px;text-align:center}
-.tbl th{background:var(--gold-bg);font-weight:800}
+.tbl th,.tbl td{border:1px solid var(--bd);padding:7px 5px;text-align:center}
+.tbl th{background:var(--paris-bg);color:var(--paris);font-weight:800}
+
 .preset-btn{
-  padding:8px 6px;border-radius:10px;border:1px solid var(--bd);background:var(--bg);
-  text-align:left;min-width:0;display:flex;flex-direction:column;gap:2px;
+  padding:10px 9px;border-radius:14px;border:1px solid var(--bd);background:var(--bg);
+  text-align:left;min-width:0;display:flex;flex-direction:column;gap:2px;min-height:50px;
 }
-.preset-btn .pt{font-size:12px;font-weight:700;line-height:1.15}
-.preset-btn .pp{font-size:11px;font-weight:800;color:var(--gold)}
+.preset-btn .pt{font-size:12px;font-weight:700;line-height:1.2}
+.preset-btn .pp{font-size:11.5px;font-weight:800;color:var(--paris)}
+
 .lbl{display:block;font-size:11.5px;font-weight:700;color:var(--muted);margin:0 0 4px}
 .hidden{display:none !important}
 .now-stop{border:2px solid var(--gold) !important}
-.ret-box{background:var(--info-bg);border:1px solid rgba(29,78,216,.25);border-radius:10px;padding:8px 10px;margin-top:8px;font-size:12px}
+.ret-box{background:var(--paris-bg);border:1px solid rgba(37,99,235,0.25);border-radius:14px;padding:11px 12px;margin-top:10px;font-size:12.5px}
+.stat-mini{background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.22);border-radius:14px;padding:9px 11px;min-width:0;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+
+/* Acordeones modernos */
+details.acc{
+  background:var(--card);border:1px solid var(--bd);border-radius:var(--r);
+  margin-bottom:11px;box-shadow:var(--sh);overflow:hidden;
+}
+details.acc.gold{background:var(--gold-bg);border-color:rgba(245,158,11,0.4)}
+details.acc > summary{
+  list-style:none;cursor:pointer;padding:14px 15px;font-size:14.5px;font-weight:800;
+  display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:52px;
+}
+details.acc > summary::-webkit-details-marker{display:none}
+details.acc > summary::after{content:'▾';font-size:15px;color:var(--muted);transition:transform .2s ease;flex-shrink:0}
+details.acc[open] > summary::after{transform:rotate(180deg)}
+details.acc .acc-body{padding:0 15px 15px;font-size:13px;border-top:1px solid rgba(0,0,0,0.04)}
+
+/* Buscador */
+.search-box{position:relative;margin-bottom:11px}
+.search-box input{padding-left:40px;border-radius:16px;background:var(--card);box-shadow:var(--sh)}
+.search-box .si{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:16px;opacity:.6;pointer-events:none}
+
+/* Sello Reservado / Pendiente */
+.res-pill{
+  display:inline-flex;align-items:center;gap:4px;padding:6px 10px;min-height:36px;
+  border-radius:999px;font-size:11.5px;font-weight:800;border:1px solid var(--bd);
+  background:var(--bg);color:var(--muted);
+}
+.res-pill.on{background:var(--ok-bg);color:var(--ok);border-color:rgba(16,185,129,0.4)}
+
+/* Timeline moderno en Itinerario */
+.stop-card{cursor:pointer;position:relative;border-left:4px solid var(--paris)}
+.stop-card:hover{border-color:var(--paris)}
+.stop-card:active{transform:scale(.985)}
+
+.ticket-row{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:10px 0;border-bottom:1px solid var(--bd);min-width:0;
+}
+.ticket-row:last-child{border-bottom:none}
 </style>
 </head>
 <body>
@@ -222,241 +412,197 @@ html.dark .nb.active{color:var(--gold)}
 (function(){
 'use strict';
 
-const KEY = 'paris2027_ra_v4';
+const KEY = 'paris2027_ra_v9';
 const HOTEL_ADDR = '10 bis Rue du Débarcadère, 75017 Paris';
 const HOTEL_TEL = '+33 1 82 28 35 10';
 const HOTEL_FR = "Bonjour, je voudrais aller à cet hôtel, s'il vous plaît : 10 bis Rue du Débarcadère, 75017 Paris";
 
+const TICKET_LINKS = [
+  {rk:'crucero',n:'Crucero por el Sena (Bateaux-Mouches)',p:'Desde 17 € solo paseo / 90–170 € cena',u:'https://www.bateaux-mouches.fr/es'},
+  {rk:'orsay',n:'Musée d\'Orsay',p:'~16–17,50 € general',u:'https://www.musee-orsay.fr/en/visit/admission'},
+  {rk:'sainte',n:'Sainte-Chapelle',p:'~13 € entrada general',u:'https://www.sainte-chapelle.fr/en'},
+  {rk:'louvre',n:'Museo del Louvre',p:'32 € no residentes UE/EEE (+6 € audioguía)',u:'https://www.ticketlouvre.fr/'},
+  {rk:'disney',n:'Disneyland Paris (Viernes 8 Ene)',p:'1 parque ~56–99 € / 2 parques ~81–124 €',u:'https://www.disneylandparis.com/es-es/entradas/'},
+  {rk:'arco',n:'Arco del Triunfo (opcional)',p:'Afuera gratis / terraza 18 €',u:'https://www.paris-arc-de-triomphe.fr/en'},
+  {rk:'navigo',n:'Pase Navigo / Bonjour RATP',p:'33,40 € Semaine 2027 (zonas 1–5)',u:'https://www.bonjour-ratp.fr/'}
+];
+
 const BADGES = {
   L1:['mb','#FFCD00','#000','1'],
   L2:['mb','#003CA6','#fff','2'],
+  L3:['mb','#837902','#fff','3'],
   L4:['mb','#CF009E','#fff','4'],
   L6:['mb','#6ECA97','#000','6'],
+  L7:['mb','#FA9ABA','#000','7'],
   L8:['mb','#E19BDF','#000','8'],
   L9:['mb','#B6BD00','#000','9'],
-  L12:['mb','#007852','#fff','12'],
   RA:['rb','#E3051C','#fff','RER A'],
   RB:['rb','#5291CE','#fff','RER B'],
-  RC:['rb','#FFCE00','#000','RER C'],
-  RE:['rb','#C04191','#fff','RER E']
+  RC:['rb','#FFCD00','#000','RER C']
 };
 
-const CATS = ['Comida','Transporte','Entradas','Compras','Alojamiento','Vuelos','Otros'];
+const CATS = ['Vuelos','Alojamiento','Comida','Entradas','Transporte','Compras','Otros'];
 
 const FOOD_PRESETS = [
-  ['Croissant + Café',4.5,'inc'],
-  ['Formule Petit-Déj',9.5,'inc'],
-  ['Formule Midi',10,'inc'],
-  ['French Tacos',9.5,'inc'],
-  ['Kebab',9,'inc'],
-  ['Plato Bouillon',13,'sep'],
-  ['Plato Brasserie',20,'sep'],
-  ['Arepas / Tequeños',14,'sep']
+  ['Croissant + Café',4.5],
+  ['Formule Petit-Déj',9.5],
+  ['Formule Midi',10],
+  ['French Tacos',9.5],
+  ['Kebab',9],
+  ['Plato Bouillon',13],
+  ['Plato Brasserie',20],
+  ['Arepas / Tequeños',14]
 ];
 const DRINK_PRESETS = [
-  ['Agua gratis (carafe)',0,'inc'],
-  ['Refresco',4.5,'inc'],
-  ['Agua botella',4,'inc'],
-  ['Jugo natural',5.5,'inc'],
-  ['Café',3,'inc'],
-  ['Chocolate caliente',5.5,'inc']
+  ['Agua gratis',0],
+  ['Refresco',4.5],
+  ['Agua botella',4],
+  ['Jugo natural',5.5],
+  ['Café',3],
+  ['Chocolate cal.',5.5]
 ];
 
 const ITIN = [
   {d:1,iso:'2027-01-04',lbl:'D1',dt:'4 ene',title:'Lun 4 Ene · Llegada, Check-in y Cumpleaños',sub:'Zona Porte Maillot, Arco del Triunfo, Trocadéro (sin subir a la Torre Eiffel) y Crucero por el Sena.',stops:[
-    {h:'07:30',t:'07:30–09:45',name:'CDG, Navigo Découverte y traslado al hotel',map:'Hotel Le 10 BIS, '+HOTEL_ADDR,
-     opts:[['Taxi oficial tarifa fija Rive Droite (total carro)',56,56],['RER B (por adulto, sin Navigo)',14,14],['Con Navigo Découverte Semaine',0,0]],
+    {t:'07:30–09:45',resKey:'navigo',buy:'https://www.bonjour-ratp.fr/',buyLbl:'🎟️ Ver Pase Navigo oficial',name:'CDG, Navigo Semaine 2027 y traslado al hotel',map:'Hotel Le 10 BIS, '+HOTEL_ADDR,
+     opts:[['Taxi oficial tarifa fija Rive Droite (total carro)',56,56],['Navigo Semaine 2027 (por adulto)',33.4,38.4],['RER B (por adulto, sin Navigo)',14,14]],
      steps:[
-       '1. Al aterrizar pasa migración, recoge maletas y compra el **Navigo Découverte Semaine** (lleva foto carnet 25×30 mm).',
+       '1. Al aterrizar pasa migración, recoge maletas y compra el **Navigo Découverte Semaine 2027** (33,40 € + 5 € tarjeta física si no usan app Bonjour RATP; lleva foto carnet 25×30 mm).',
        '2. **Recomendado con maletas:** sal a la fila oficial **TAXI PARISIEN** afuera (tarifa fija **56 €**, mejor que Uber/Bolt en hora pico).',
-       '3. Alternativa tren: toma {RB} hasta **Châtelet – Les Halles**, sigue **Correspondance** a {L1} (amarilla) dir. **La Défense** y baja en **Porte Maillot**.'
+       '3. Alternativa tren: toma {RB} hasta **Châtelet – Les Halles**, sigue **Correspondance** a {L1} (amarilla) **del lado que va hacia La Défense** y baja en **Porte Maillot**.'
      ]},
-    {h:'09:45',t:'09:45–10:15',name:'Dejar maletas en consigna del Hotel Le 10 BIS',map:'Hotel Le 10 BIS, '+HOTEL_ADDR,
+    {t:'09:45–10:15',name:'Dejar maletas en consigna del Hotel Le 10 BIS',map:'Hotel Le 10 BIS, '+HOTEL_ADDR,
      opts:[['Consigna de equipaje (Gratis)',0,0]],
      steps:[
-       '1. En recepción usa la frase de la pestaña **Frases** para dejar las maletas guardadas hasta las 15:00.',
-       '2. Usa el baño, abrígate bien y sal solo con cartera, celular, pasaporte y batería portátil.'
+       '1. En recepción usa la frase de la pestaña **Frases** para dejar las maletas guardadas hasta el check-in de las 15:00.',
+       '2. Usa el baño, abrígate y sal solo con cartera, celular, pasaporte y batería portátil.'
      ]},
-    {h:'10:15',t:'10:15–11:15',name:'Desayuno caliente cerca de Porte Maillot',dr:'inc',map:'Porte Maillot, Paris',
+    {t:'10:15–11:15',name:'Desayuno caliente cerca de Porte Maillot',dr:'inc',map:'Porte Maillot, Paris',
      opts:[['Formule Petit-Déjeuner (por adulto)',7,12]],
      steps:['Pide croissant o *pain au chocolat* con café o chocolate caliente y jugo pequeño en una *boulangerie* de la zona.']},
-    {h:'11:15',t:'11:15–13:00',name:'Paseo a pie: Arco del Triunfo y Champs-Élysées',map:'Arc de Triomphe, Paris',
+    {t:'11:15–13:00',resKey:'arco',buy:'https://www.paris-arc-de-triomphe.fr/en',buyLbl:'🎟️ Entrada Arco del Triunfo (opcional)',name:'Paseo a pie: Arco del Triunfo y Champs-Élysées',map:'Arc de Triomphe, Paris',
      opts:[['Exterior y paseo (Gratis)',0,0],['Subir a la terraza (opcional)',18,18]],
-     steps:[
-       '1. Camina **15 min** recto por *Avenue de la Grande Armée* desde el hotel (no necesitas taxi ni metro).',
-       '2. Toma fotos del Arco del Triunfo por fuera y camina el inicio de **Champs-Élysées**.'
-     ]},
-    {h:'13:00',t:'13:00–14:45',name:'Almuerzo ligero cerca del hotel',dr:'sep',map:'Porte Maillot, Paris',
+     steps:['1. Camina **15 min** recto por *Avenue de la Grande Armée* desde el hotel (no necesitas taxi ni metro).','2. Fotos del Arco del Triunfo por fuera y paseo corto por **Champs-Élysées**.']},
+    {t:'13:00–14:45',name:'Almuerzo ligero cerca del hotel',dr:'sep',map:'Porte Maillot, Paris',
      opts:[['Almuerzo bistró o Formule Midi (por adulto)',12,20]],
-     steps:['Vuelve caminando hacia Porte Maillot. Si comes en *brasserie*, pide *carafe d\'eau* gratis para ahorrar.']},
-    {h:'14:45',t:'14:45–16:00',name:'Check-in (15:00), ducha y descanso',map:'Hotel Le 10 BIS, '+HOTEL_ADDR,
+     steps:['Vuelve caminando hacia Porte Maillot. Si comes en *brasserie*, pide *carafe d\'eau* gratis.']},
+    {t:'14:45–16:00',name:'Check-in (15:00), ducha y descanso',map:'Hotel Le 10 BIS, '+HOTEL_ADDR,
      opts:[['Descanso en habitación',0,0]],
      steps:['Recibe tu habitación, recoge las maletas, date una ducha caliente y descansa 1 hora antes del cumpleaños.']},
-    {h:'16:30',t:'16:30–18:15',name:'Trocadéro y Torre Eiffel por fuera (parpadeo 18:00)',map:'Place du Trocadero, Paris',
+    {t:'16:30–18:15',name:'Trocadéro y Torre Eiffel por fuera (parpadeo 18:00)',map:'Place du Trocadero, Paris',
      opts:[['Mirador exterior, sin subida (Gratis)',0,0]],
      steps:[
-       '1. Entra a **Porte Maillot**, toma {L1} (amarilla) dir. **Château de Vincennes** y baja tras **2 paradas** (**Étoile**).',
-       '2. NO salgas a la calle. Sigue **Correspondance** hacia {L6} (verde).',
-       '3. Toma {L6} dir. **Nation** y baja tras **3 paradas** (**Trocadéro**). Disfruta el atardecer y el **parpadeo de las 18:00**.'
+       '1. Entra a **Porte Maillot**, toma {L1} (amarilla) **del lado que va hacia Château de Vincennes** y baja tras **2 paradas** (**Étoile**).',
+       '2. NO salgas a la calle. Sigue **Correspondance** hacia {L6} (verde claro).',
+       '3. Toma {L6} **del lado que va hacia Nation** y baja tras **3 paradas** (**Trocadéro**). Disfruta el atardecer y el **parpadeo de las 18:00**.'
      ]},
-    {h:'19:00',t:'19:00–21:30',name:'Cena de cumpleaños: Crucero Bateaux-Mouches',dr:'menu',map:'Bateaux-Mouches, Port de la Conference, Paris',
+    {t:'19:00–21:30',resKey:'crucero',buy:'https://www.bateaux-mouches.fr/es',buyLbl:'🎟️ Comprar Crucero Bateaux-Mouches',name:'Cena de cumpleaños: Crucero Bateaux-Mouches',dr:'menu',map:'Bateaux-Mouches, Port de la Conference, Paris',
      opts:[
        ['Opción económica: solo paseo 1h10 (online)',17,17],
        ['Cena en brasserie aparte (bebida aparte)',20,30],
        ['Cena-crucero Bateaux-Mouches (según menú)',90,170]
      ],
-     steps:[
-       '1. Desde Trocadéro camina 16 min hasta **Port de la Conférence** (o toma {L9} 2 paradas a Alma – Marceau).',
-       '2. Llega 30 min antes. Celebra el cumpleaños navegando frente a la Torre iluminada.'
-     ],
-     ret:'Regreso al hotel: toma {L6} hasta **Étoile**, cambia a {L1} dir. **La Défense** hasta **Porte Maillot** — o pide **Bolt / Uber (~10–15 €)** de noche.'}
+     steps:['1. Desde Trocadéro camina 16 min hasta **Port de la Conférence** (o toma {L9} 2 paradas a Alma – Marceau).','2. Llega 30 min antes. Celebra el cumpleaños navegando frente a la Torre iluminada.'],
+     ret:'Regreso al hotel: toma {L6} **del lado que va hacia Charles de Gaulle – Étoile**, cambia a {L1} **del lado que va hacia La Défense** hasta **Porte Maillot** — o pide **Bolt / Uber (~10–15 €)**.'}
   ]},
   {d:2,iso:'2027-01-05',lbl:'D2',dt:'5 ene',title:'Mar 5 Ene · Orsay, Sena e Île de la Cité',sub:'Todo a pie por la orilla del Sena. Ojo: el Museo del Louvre cierra los martes.',stops:[
-    {h:'08:30',t:'08:30–09:15',name:'Desayuno en panadería cerca del hotel',dr:'inc',map:'Porte Maillot, Paris',
-     opts:[['Formule Petit-Déjeuner (por adulto)',7,10]],
-     steps:['Café caliente con croissant o *pain au chocolat* antes de salir.']},
-    {h:'09:30',t:'09:30–12:30',name:'Musée d\'Orsay',map:'Musee d\'Orsay, Paris',
+    {t:'08:30–09:15',name:'Desayuno en panadería cerca del hotel',dr:'inc',map:'Porte Maillot, Paris',
+     opts:[['Formule Petit-Déjeuner (por adulto)',7,10]],steps:['Café caliente con croissant o *pain au chocolat* antes de salir.']},
+    {t:'09:30–12:30',resKey:'orsay',buy:'https://www.musee-orsay.fr/en/visit/admission',buyLbl:'🎟️ Comprar entrada Musée d\'Orsay',name:'Musée d\'Orsay',map:'Musee d\'Orsay, Paris',
      opts:[['Entrada general online (por adulto)',16,17.5],['Combo Orsay + Crucero',31.3,31.3]],
-     steps:[
-       '1. Entra a **Porte Maillot**, toma {L1} (amarilla) dir. **Château de Vincennes** y baja tras **7 paradas** (**Tuileries**).',
-       '2. Sal por **Sortie** y camina 10 min cruzando la **pasarela peatonal sobre el Sena** directo al museo.'
-     ]},
-    {h:'12:45',t:'12:45–14:00',name:'Almuerzo en Saint-Germain-des-Prés',dr:'sep',map:'Saint-Germain-des-Pres, Paris',
-     opts:[['Almuerzo café o brasserie (por adulto)',15,22]],
-     steps:['Camina 5–8 min detrás del museo. Pide *carafe d\'eau* gratis.']},
-    {h:'14:15',t:'14:15–16:15',name:'Île de la Cité: Notre-Dame, Sainte-Chapelle y Conciergerie',map:'Cathedrale Notre-Dame de Paris',
+     steps:['1. Entra a **Porte Maillot**, toma {L1} **del lado que va hacia Château de Vincennes** y baja tras **7 paradas** (**Tuileries**).','2. Sal por **Sortie** y camina 10 min cruzando la pasarela peatonal sobre el Sena. (Alternativa: {RC} hasta **Musée d\'Orsay**).']},
+    {t:'12:45–14:00',name:'Almuerzo en Saint-Germain-des-Prés',dr:'sep',map:'Saint-Germain-des-Pres, Paris',
+     opts:[['Almuerzo café o brasserie (por adulto)',15,22]],steps:['Camina 5–8 min detrás del museo. Pide *carafe d\'eau* gratis.']},
+    {t:'14:15–16:15',resKey:'sainte',buy:'https://www.sainte-chapelle.fr/en',buyLbl:'🎟️ Comprar entrada Sainte-Chapelle',name:'Île de la Cité: Notre-Dame, Sainte-Chapelle y Conciergerie',map:'Cathedrale Notre-Dame de Paris',
      opts:[['Notre-Dame exterior/interior (Gratis)',0,0],['Sainte-Chapelle vitrales (opcional)',13,13]],
      steps:['Camina **15 min** por la orilla del Sena (sin metro ni taxi) hasta la **Île de la Cité** para ver los 3 monumentos juntos.']},
-    {h:'16:15',t:'16:15–17:45',name:'Pont Alexandre III y Metro Línea 6 (Passy y Bir-Hakeim)',map:'Pont Alexandre III, Paris',
+    {t:'16:15–17:45',name:'Pont Alexandre III y Metro Línea 6 (Passy y Bir-Hakeim)',map:'Pont Alexandre III, Paris',
      opts:[['Paseo y fotos virales (Gratis)',0,0]],
-     steps:[
-       '1. Acércate al **Pont Alexandre III** para la foto clásica con la Torre al fondo.',
-       '2. Toma {L6} (verde) dir. **Nation** en **Passy** y párate del **lado izquierdo** para grabar el cruce elevado a **Bir-Hakeim**.'
-     ]},
-    {h:'19:30',t:'19:30–21:00',name:'Cena: Bouillon Chartier (clásico económico)',dr:'sep',map:'Bouillon Chartier, Paris',
-     opts:[['Cena tradicional francesa (por adulto)',14,22]],
-     steps:['Comida casera abundante a buen precio en un salón histórico.'],
-     ret:'Regreso al hotel: Metro {L1} o {L6} hasta **Porte Maillot** — o **Bolt / Uber (~10–16 €)**.'}
+     steps:['1. Acércate al **Pont Alexandre III** para la foto clásica con la Torre al fondo.','2. Toma {L6} **del lado que va hacia Nation** en **Passy** y párate del **lado izquierdo** para grabar el cruce elevado a **Bir-Hakeim**.']},
+    {t:'19:30–21:00',name:'Cena: Bouillon Chartier (clásico económico)',dr:'sep',map:'Bouillon Chartier, Paris',
+     opts:[['Cena tradicional francesa (por adulto)',14,22]],steps:['Comida casera abundante a buen precio en un salón histórico. Pide *carafe d\'eau* gratis.'],
+     ret:'Regreso al hotel: Metro {L1} **del lado que va hacia La Défense** hasta **Porte Maillot** — o **Bolt / Uber (~10–16 €)**.'}
   ]},
   {d:3,iso:'2027-01-06',lbl:'D3',dt:'6 ene',title:'Mié 6 Ene · Louvre, Tullerías, Ópera y Rebajas',sub:'Eje recto a pie: cero taxis necesarios. ¡Hoy arrancan los Soldes d\'hiver!',stops:[
-    {h:'08:00',t:'08:00–08:45',name:'Desayuno rápido cerca del hotel',dr:'inc',map:'Porte Maillot, Paris',
-     opts:[['Café y panadería (por adulto)',7,10]],
-     steps:['Desayuna temprano para aprovechar bien el Louvre sin tantas filas.']},
-    {h:'09:00',t:'09:00–13:00',name:'Museo del Louvre (4 horas reales)',map:'Musee du Louvre, Paris',
+    {t:'08:00–08:45',name:'Desayuno rápido cerca del hotel',dr:'inc',map:'Porte Maillot, Paris',
+     opts:[['Café y panadería (por adulto)',7,10]],steps:['Desayuna temprano para aprovechar bien el Louvre sin tantas filas.']},
+    {t:'09:00–13:00',resKey:'louvre',buy:'https://www.ticketlouvre.fr/',buyLbl:'🎟️ Comprar entrada oficial Louvre',name:'Museo del Louvre (4 horas reales)',map:'Musee du Louvre, Paris',
      opts:[['Entrada no residentes UE/EEE',32,32],['Audioguía en español (opcional)',6,6]],
-     steps:[
-       '1. Entra a **Porte Maillot** y toma {L1} (amarilla) dir. **Château de Vincennes** (directo, sin cambios).',
-       '2. Baja tras **8 paradas** en **Palais Royal – Musée du Louvre**.'
-     ]},
-    {h:'13:00',t:'13:00–14:15',name:'Almuerzo zona Rivoli / Palais Royal',dr:'inc',map:'Carrousel du Louvre, Paris',
-     opts:[['Formule Midi (Incluye bebida)',9,12],['Brasserie (Bebida aparte)',16,22]],
-     steps:['Come en Carrousel du Louvre o en los alrededores de Rue de Rivoli.']},
-    {h:'14:15',t:'14:15–15:00',name:'A pie: Tullerías, Concorde y Palais Garnier',map:'Palais Garnier, Paris',
-     opts:[['Exterior y fotos (Gratis)',0,0]],
-     steps:['Todo en línea recta caminando (~20 min en total): **Jardín de las Tullerías**, **Place de la Concorde** y fachada de la **Ópera Garnier**.']},
-    {h:'15:00',t:'15:00–19:00',name:'Galeries Lafayette Haussmann (4h reales)',map:'Galeries Lafayette Haussmann, Paris',
-     opts:[['Cúpula y mirador terraza (Gratis)',0,0]],
-     steps:['Tiempo real para ver la cúpula, subir al mirador, aprovechar **Rebajas (Soldes)** y tramitar **Tax-Free** (compras >100,01 €). Lleva pasaporte físico.']},
-    {h:'19:30',t:'19:30–21:00',name:'Cena: Italiano o Brasserie (Ópera / Hotel)',dr:'sep',map:'Boulevard Haussmann, Paris',
-     opts:[['Pasta, pizza o plato caliente (por adulto)',18,26]],
-     steps:['Ideal para descansar los pies después de las compras.'],
-     ret:'Regreso al hotel: camina a {L1} hasta **Porte Maillot** — o **Bolt / Uber (~10–14 €)** si llevan bolsas de compras.'}
+     steps:['1. Entra a **Porte Maillot** y toma {L1} (amarilla) **del lado que va hacia Château de Vincennes** (directo, sin cambios).','2. Baja tras **8 paradas** en **Palais Royal – Musée du Louvre**.']},
+    {t:'13:00–14:15',name:'Almuerzo zona Rivoli / Palais Royal',dr:'inc',map:'Carrousel du Louvre, Paris',
+     opts:[['Formule Midi (Incluye bebida)',9,12],['Brasserie (Bebida aparte)',16,22]],steps:['Come en Carrousel du Louvre o en los alrededores de Rue de Rivoli.']},
+    {t:'14:15–15:00',name:'A pie: Tullerías, Concorde y Palais Garnier',map:'Palais Garnier, Paris',
+     opts:[['Exterior y fotos (Gratis)',0,0]],steps:['Todo en línea recta caminando (~20 min en total): **Jardín de las Tullerías**, **Place de la Concorde** y fachada de la **Ópera Garnier**.']},
+    {t:'15:00–19:00',name:'Galeries Lafayette Haussmann (4h reales)',map:'Galeries Lafayette Haussmann, Paris',
+     opts:[['Cúpula y mirador terraza (Gratis)',0,0]],steps:['Tiempo real para ver la cúpula, subir al mirador, aprovechar **Rebajas (Soldes d\'hiver)** y tramitar **Tax-Free** (compras >100,01 €). Lleva pasaporte físico.']},
+    {t:'19:30–21:00',name:'Cena: Italiano o Brasserie (Ópera / Hotel)',dr:'sep',map:'Boulevard Haussmann, Paris',
+     opts:[['Pasta, pizza o plato caliente (por adulto)',18,26]],steps:['Ideal para descansar los pies después de las compras.'],
+     ret:'Regreso al hotel: camina a {L1} **del lado que va hacia La Défense** hasta **Porte Maillot** — o **Bolt / Uber (~10–14 €)** si llevan bolsas de compras.'}
   ]},
   {d:4,iso:'2027-01-07',lbl:'D4',dt:'7 ene',title:'Jue 7 Ene · Montmartre, Barrio Latino y Le Marais',sub:'Lo más bohemio de París, con 2 saltos cortos en metro.',stops:[
-    {h:'08:30',t:'08:30–09:15',name:'Desayuno en boulangerie de camino',dr:'inc',map:'Porte Maillot, Paris',
-     opts:[['Desayuno (por adulto)',7,10]],
-     steps:['Empieza con café caliente y *pain au chocolat*.']},
-    {h:'09:30',t:'09:30–12:30',name:'Montmartre, Sacré-Cœur y Place du Tertre',map:'Basilique du Sacre-Coeur, Paris',
+    {t:'08:30–09:15',name:'Desayuno en boulangerie de camino',dr:'inc',map:'Porte Maillot, Paris',
+     opts:[['Desayuno (por adulto)',7,10]],steps:['Empieza con café caliente y *pain au chocolat*.']},
+    {t:'09:30–12:30',name:'Montmartre, Sacré-Cœur y Place du Tertre',map:'Basilique du Sacre-Coeur, Paris',
      opts:[['Barrio, Basílica y Mur des Je t\'aime (Gratis)',0,0],['Cúpula opcional (280 escalones)',8,8]],
-     steps:[
-       '1. En **Porte Maillot** toma {L1} dir. **Château de Vincennes** y baja en **Étoile** (2 paradas).',
-       '2. Sigue **Correspondance** a {L2} (azul) dir. **Nation** y baja en **Anvers** (9 paradas).',
-       '3. Sube por el funicular (incluido con Navigo) o escaleras. Ignora vendedores de pulseras.'
-     ]},
-    {h:'12:45',t:'12:45–14:00',name:'Almuerzo: Bouillon Pigalle',dr:'sep',map:'Bouillon Pigalle, Paris',
-     opts:[['Platos caseros franceses (por adulto)',14,22]],
-     steps:['Camina 10 min cuesta abajo desde la basílica.']},
-    {h:'14:30',t:'14:30–16:30',name:'Barrio Latino, Jardines de Luxemburgo y Panteón',map:'Jardin du Luxembourg, Paris',
-     opts:[['Paseo y Shakespeare & Company (Gratis)',0,0]],
-     steps:[
-       '1. Toma {L4} (fucsia) directa hacia el sur (dir. **Bagneux**) hasta la zona de **Saint-Michel / Odéon**.',
-       '2. Recorre la librería *Shakespeare & Company*, el Panteón por fuera y los **Jardines de Luxemburgo**.'
-     ]},
-    {h:'16:45',t:'16:45–18:30',name:'Le Marais y Place des Vosges',map:'Place des Vosges, Paris',
-     opts:[['Paseo por el barrio (Gratis)',0,0]],
-     steps:['Uno de los barrios más bonitos de París para caminar, ver tiendas y tomar fotos al atardecer.']},
-    {h:'19:30',t:'19:30–21:00',name:'Cena venezolana (Ají Dulce, Bululú o Totuma)',dr:'sep',map:'Aji Dulce, Paris',
-     opts:[['Arepas, tequeños o cachapas (por adulto)',16,24]],
-     steps:['Noche especial para matar el antojo criollo (verifica horario en Google Maps antes de ir).'],
-     ret:'Regreso al hotel: toma {L1} directa a **Porte Maillot** — o **Bolt / Uber (~10–16 €)**.'}
+     steps:['1. En **Porte Maillot** toma {L1} **del lado que va hacia Château de Vincennes** y baja en **Étoile** (2 paradas).','2. Sigue **Correspondance** a {L2} (azul) **del lado que va hacia Nation** y baja en **Anvers** (9 paradas).','3. Sube por el funicular (incluido con Navigo) o escaleras. Ignora vendedores de pulseras.']},
+    {t:'12:45–14:00',name:'Almuerzo: Bouillon Pigalle',dr:'sep',map:'Bouillon Pigalle, Paris',
+     opts:[['Platos caseros franceses (por adulto)',14,22]],steps:['Camina 10 min cuesta abajo desde la basílica.']},
+    {t:'14:30–16:30',name:'Barrio Latino, Jardines de Luxemburgo y Panteón',map:'Jardin du Luxembourg, Paris',
+     opts:[['Paseo y Shakespeare & Company (Gratis)',0,0]],steps:['1. Toma {L4} (magenta) directa **del lado que va hacia Bagneux** hasta **Saint-Michel / Odéon**.','2. Recorre la librería *Shakespeare & Company*, el Panteón por fuera y los **Jardines de Luxemburgo**.']},
+    {t:'16:45–18:30',name:'Le Marais y Place des Vosges',map:'Place des Vosges, Paris',
+     opts:[['Paseo por el barrio (Gratis)',0,0]],steps:['Uno de los barrios más bonitos de París para caminar, ver tiendas y tomar fotos al atardecer.']},
+    {t:'19:30–21:00',name:'Cena venezolana (Ají Dulce, Bululú o Totuma)',dr:'sep',map:'Aji Dulce, Paris',
+     opts:[['Arepas, tequeños o cachapas (por adulto)',16,24]],steps:['Noche especial para matar el antojo criollo (verifica horario en Google Maps).'],
+     ret:'Regreso al hotel: toma {L1} **del lado que va hacia La Défense** directa a **Porte Maillot** — o **Bolt / Uber (~10–16 €)**.'}
   ]},
   {d:5,iso:'2027-01-08',lbl:'D5',dt:'8 ene',title:'Vie 8 Ene · Disneyland Paris (Día completo)',sub:'Ya conociste lo mejor de París: hoy disfruta el parque sin apuros.',stops:[
-    {h:'07:15',t:'07:15–07:50',name:'Desayuno rápido o Carrefour / Monoprix',dr:'inc',map:'Porte Maillot, Paris',
-     opts:[['Snacks y desayuno rápido (por adulto)',5,8]],
-     steps:['Compra también agua y snacks para llevar en el bolso y ahorrar dentro del parque.']},
-    {h:'08:00',t:'08:00–09:15',name:'Traslado en RER A a Disneyland Paris',map:'Disneyland Paris',
-     opts:[['Incluido en Navigo Semaine (Zonas 1–5)',0,0]],
-     steps:[
-       '1. Entra a **Porte Maillot**, toma {L1} dir. **Château de Vincennes** y baja tras **2 paradas** (**Étoile**).',
-       '2. Sigue **Correspondance** a {RA} (rojo). Ten el Navigo a mano.',
-       '3. **ALERTA:** Sube SOLO al tren dirección **Marne-la-Vallée – Chessy** (evita *Boissy-Saint-Léger*). Baja al final (~45 min).'
-     ]},
-    {h:'09:30',t:'09:30–21:00',name:'Disneyland Paris (Almuerzo y Cena en el parque)',dr:'inc',map:'Disneyland Paris',
-     opts:[
-       ['1 día / 1 parque (con fecha)',56,99],
-       ['1 día / 2 parques (con fecha)',81,124],
-       ['Almuerzo combo parque (Incluye bebida)',16,22],
-       ['Cena parque / Disney Village (Incluye bebida)',16,25]
-     ],
+    {t:'07:15–07:50',name:'Desayuno rápido o Carrefour / Monoprix',dr:'inc',map:'Porte Maillot, Paris',
+     opts:[['Snacks y desayuno rápido (por adulto)',5,8]],steps:['Compra también agua y snacks para llevar en el bolso y ahorrar dentro del parque.']},
+    {t:'08:00–09:15',name:'Traslado en RER A a Disneyland Paris',map:'Disneyland Paris',
+     opts:[['Incluido en Navigo Semaine 2027 (Zonas 1–5)',0,0]],
+     steps:['1. Entra a **Porte Maillot**, toma {L1} **del lado que va hacia Château de Vincennes** y baja tras **2 paradas** (**Étoile**).','2. Sigue **Correspondance** a {RA} (rojo). Ten el Navigo a mano.','3. **ALERTA:** Sube SOLO al tren **del lado que va hacia Marne-la-Vallée – Chessy** (evita *Boissy-Saint-Léger*). Baja al final (~45 min).']},
+    {t:'09:30–21:00',resKey:'disney',buy:'https://www.disneylandparis.com/es-es/entradas/',buyLbl:'🎟️ Comprar entradas Disneyland Paris',name:'Disneyland Paris (Almuerzo y Cena en el parque)',dr:'inc',map:'Disneyland Paris',
+     opts:[['1 día / 1 parque (con fecha)',56,99],['1 día / 2 parques (con fecha)',81,124],['Almuerzo combo parque (Incluye bebida)',16,22],['Cena parque / Disney Village (Incluye bebida)',16,25]],
      steps:['Disfruta las atracciones, el castillo y el espectáculo de luces nocturno.'],
-     ret:'Regreso al hotel: toma {RA} hasta **Étoile** y cambia a {L1} dir. **La Défense** hasta **Porte Maillot** (incluido en Navigo). Si están agotados: **Bolt (~45–60 €)** o **Uber (~50–65 €)**.'}
+     ret:'Regreso al hotel: toma {RA} hasta **Étoile** y cambia a {L1} **del lado que va hacia La Défense** hasta **Porte Maillot** (incluido en Navigo). Si están agotados: **Bolt (~45–60 €)** o **Uber (~50–65 €)**.'}
   ]},
   {d:6,iso:'2027-01-09',lbl:'D6',dt:'9 ene',title:'Sáb 9 Ene · Compras finales y Despedida',sub:'Día flexible cerca de Champs-Élysées, Haussmann y Le Marais.',stops:[
-    {h:'09:00',t:'09:00–09:45',name:'Desayuno relajado',dr:'inc',map:'Porte Maillot, Paris',
-     opts:[['Café y croissant aux amandes (por adulto)',8,12]],
-     steps:['Desayuna sin prisa cerca del hotel.']},
-    {h:'10:00',t:'10:00–13:00',name:'Compras finales de rebajas y encargos',map:'Champs-Elysees, Paris',
-     opts:[['Compras libres',0,0]],
-     steps:['Recorre **Champs-Élysées**, **Haussmann** o **Le Marais** para souvenirs y regalos pendientes.']},
-    {h:'13:00',t:'13:00–14:30',name:'Almuerzo (bistró o rápida)',dr:'sep',map:'Champs-Elysees, Paris',
-     opts:[['Almuerzo (por adulto)',12,20]],
-     steps:['Descansa un rato antes de la tarde.']},
-    {h:'14:30',t:'14:30–18:00',name:'Tarde flexible: Galerie Vivienne o fotos pendientes',map:'Galerie Vivienne, Paris',
-     opts:[['Pasajes cubiertos (Gratis)',0,0]],
-     steps:['Repite tu lugar favorito o visita el pasaje cubierto **Galerie Vivienne** (muy bonito si hace frío).']},
-    {h:'19:30',t:'19:30–22:00',name:'Cena especial de despedida',dr:'sep',map:'Champs-Elysees, Paris',
-     opts:[['Brasserie parisina bonita (por adulto)',30,45]],
-     steps:['Cena cerca de Champs-Élysées o Porte Maillot. Al volver, organiza las maletas y verifica pesos (23 kg / 10 kg).'],
+    {t:'09:00–09:45',name:'Desayuno relajado',dr:'inc',map:'Porte Maillot, Paris',
+     opts:[['Café y croissant aux amandes (por adulto)',8,12]],steps:['Desayuna sin prisa cerca del hotel.']},
+    {t:'10:00–13:00',name:'Compras finales de rebajas y encargos',map:'Champs-Elysees, Paris',
+     opts:[['Compras libres',0,0]],steps:['Recorre **Champs-Élysées**, **Haussmann** o **Le Marais** para souvenirs y regalos pendientes.']},
+    {t:'13:00–14:30',name:'Almuerzo (bistró o rápida)',dr:'sep',map:'Champs-Elysees, Paris',
+     opts:[['Almuerzo (por adulto)',12,20]],steps:['Descansa un rato antes de la tarde.']},
+    {t:'14:30–18:00',name:'Tarde libre: Galerie Vivienne, La Défense o fotos',map:'Galerie Vivienne, Paris',
+     opts:[['Pasajes cubiertos (Gratis)',0,0]],steps:['Repite tu lugar favorito, visita el pasaje cubierto **Galerie Vivienne** o acércate a **La Défense** (L1 directa).']},
+    {t:'19:30–22:00',name:'Cena especial de despedida y empaque',dr:'sep',map:'Champs-Elysees, Paris',
+     opts:[['Brasserie parisina bonita (por adulto)',30,45]],steps:['Cena cerca de Champs-Élysées o Porte Maillot. Luego organiza las maletas y verifica pesos (23 kg / 10 kg).'],
      ret:'Regreso al hotel: caminando desde Champs-Élysées o **Bolt / Uber (~8–12 €)**.'}
   ]},
-  {d:7,iso:'2027-01-10',lbl:'D7',dt:'10 ene',title:'Dom 10 Ene · Último día tranquilo',sub:'Último día de vigencia del pase Navigo Découverte Semaine.',stops:[
-    {h:'09:30',t:'09:30–10:30',name:'Desayuno / Brunch',dr:'inc',map:'Porte Maillot, Paris',
-     opts:[['Brunch cerca del hotel (por adulto)',10,18]],
-     steps:['Disfruta una mañana tranquila en café parisino.']},
-    {h:'10:30',t:'10:30–13:30',name:'Paseo por Parc Monceau y compras últimas',map:'Parc Monceau, Paris',
-     opts:[['Parque (Gratis)',0,0]],
-     steps:['Un parque elegante muy cerca del hotel para caminar y sacar las últimas fotos.']},
-    {h:'13:30',t:'13:30–15:00',name:'Almuerzo casero francés',dr:'sep',map:'Porte Maillot, Paris',
-     opts:[['Bœuf Bourguignon o Cordon Bleu (por adulto)',16,24]],
-     steps:['Despídete con un plato francés clásico y caliente.']},
-    {h:'15:00',t:'15:00–18:30',name:'Ordenar recibos Tax-Free (Détaxe) y maletas',map:'Hotel Le 10 BIS, '+HOTEL_ADDR,
-     opts:[['Preparación de viaje',0,0]],
-     steps:['Agrupa todos tus formularios Tax-Free junto con los pasaportes y deja los artículos comprados accesibles.']},
-    {h:'19:30',t:'19:30–21:00',name:'Cena ligera cerca del hotel',dr:'sep',map:'Porte Maillot, Paris',
-     opts:[['Sopa, pasta, kebab o tacos (por adulto)',10,18]],
-     steps:['Cena tranquila para descansar antes del vuelo.']}
+  {d:7,iso:'2027-01-10',lbl:'D7',dt:'10 ene',title:'Dom 10 Ene · Último día tranquilo',sub:'Último día de vigencia del pase Navigo Semaine 2027.',stops:[
+    {t:'09:30–10:30',name:'Desayuno / Brunch',dr:'inc',map:'Porte Maillot, Paris',
+     opts:[['Brunch cerca del hotel (por adulto)',10,18]],steps:['Disfruta una mañana tranquila en café parisino.']},
+    {t:'10:30–13:30',name:'Paseo por Parc Monceau y compras última hora',map:'Parc Monceau, Paris',
+     opts:[['Parque (Gratis)',0,0]],steps:['Un parque elegante muy cerca del hotel para caminar y sacar las últimas fotos.']},
+    {t:'13:30–15:00',name:'Almuerzo casero francés',dr:'sep',map:'Porte Maillot, Paris',
+     opts:[['Bœuf Bourguignon o Cordon Bleu (por adulto)',16,24]],steps:['Despídete con un plato francés clásico y caliente.']},
+    {t:'15:00–18:30',name:'Ordenar Tax-Free (PABLO), confirmar taxi 05:00 AM y snacks',map:'Hotel Le 10 BIS, '+HOTEL_ADDR,
+     opts:[['Snacks de madrugada en Carrefour',3,8]],
+     steps:['1. Agrupa todos tus formularios **Tax-Free (Détaxe)** con los pasaportes y deja los artículos accesibles.','2. **MUY IMPORTANTE:** confirma en recepción un **Taxi oficial para las 05:00 AM** del lunes 11 (tarifa fija **56 €** a CDG).','3. Compra agua y snacks en Carrefour/Monoprix porque a las 5 am las panaderías estarán cerradas.']},
+    {t:'19:30–21:00',name:'Cena ligera cerca del hotel y dormir temprano',dr:'sep',map:'Porte Maillot, Paris',
+     opts:[['Sopa, pasta, kebab o tacos (por adulto)',10,18]],steps:['Cena tranquila y a dormir temprano: mañana suena la alarma a las **04:30 AM**.']}
   ]},
-  {d:8,iso:'2027-01-11',lbl:'D8',dt:'11 ene',title:'Lun 11 Ene · Regreso a CDG y PABLO',sub:'Hoy ya venció el Navigo Semaine. Sal con 3.5–4h de margen.',stops:[
-    {h:'07:30',t:'07:30–08:15',name:'Desayuno en panadería frente al hotel',dr:'inc',map:'Porte Maillot, Paris',
-     opts:[['Desayuno rápido (por adulto)',7,10]],
-     steps:['Último café y croissant en París.']},
-    {h:'08:15',t:'08:15–09:00',name:'Check-out y traslado a CDG + escaneo PABLO',map:'Aeroport Paris-Charles de Gaulle',
-     opts:[['Taxi oficial tarifa fija Rive Droite (total carro)',56,56],['RER B (billete aparte por adulto)',14,14]],
-     steps:[
-       '1. **Recomendado con maletas:** pide **Taxi oficial (56 € fijo)** en recepción o por **FreeNow**.',
-       '2. **IMPORTANTE:** En CDG escanea primero tus formularios **Tax-Free** en los quioscos **PABLO** **ANTES** de facturar maletas.',
-       '3. Despacha equipaje, pasa seguridad y aborda. ¡Feliz regreso a Venezuela!'
-     ]}
+  {d:8,iso:'2027-01-11',lbl:'D8',dt:'11 ene',title:'Lun 11 Ene · Regreso (Vuelo 09:00 AM CDG)',sub:'Hoy ya venció el Navigo Semaine. Salida obligatoria 05:00–05:15 AM.',stops:[
+    {t:'04:30–05:00',name:'Despertar, snacks y check-out rápido del Hotel Le 10 BIS',map:'Hotel Le 10 BIS, '+HOTEL_ADDR,
+     opts:[['Check-out temprano',0,0]],steps:['Revisa caja fuerte, enchufes y baño. Ten pasaportes y formularios Tax-Free a mano.']},
+    {t:'05:00–05:15',name:'Taxi oficial (56 € fijo) a Aeropuerto CDG',map:'Aeroport Paris-Charles de Gaulle',
+     opts:[['Taxi oficial tarifa fija Rive Droite (total carro)',56,56]],
+     steps:['1. Sube al **taxi oficial** reservado la noche anterior (**56 € tarifa fija** a CDG).','2. **NO uses RER B tan temprano** con maletas y frío.']},
+    {t:'06:00–07:30',name:'Llegada a CDG, Desayuno y escaneo PABLO (Tax-Free)',dr:'inc',map:'Aeroport Paris-Charles de Gaulle',
+     opts:[['Snacks del súper (ya comprados)',0,0],['Desayuno en CDG tras seguridad (por adulto)',8,15]],
+     steps:['1. **IMPORTANTE:** Escanea primero tus formularios **Tax-Free** en los quioscos **PABLO** **ANTES** de despachar las maletas.','2. Luego factura el equipaje en mostrador y pasa seguridad.']},
+    {t:'08:15–09:00',name:'Embarque y salida del vuelo (09:00 AM)',map:'Aeroport Paris-Charles de Gaulle',
+     opts:[['Vuelo de regreso',0,0]],steps:['08:15 Embarque en puerta. **09:00 AM salida del vuelo.** ¡Feliz regreso a Venezuela!']}
   ]}
 ];
 
@@ -465,61 +611,50 @@ const FOOD = [
   {c:'hotel',n:'Chez Clément Porte Maillot',d:'Pollo asado, puré, carnes a la parrilla y postres.',dr:'sep',p:[16,28],m:'Porte Maillot, Paris'},
   {c:'hotel',n:'L\'Auberge Dab',d:'Platos franceses tradicionales, pastas y ensaladas.',dr:'sep',p:[19,34],m:'Auberge Dab, Paris'},
   {c:'hotel',n:'Boulangerie Paul (Porte Maillot)',d:'Croissants, sándwiches, quiches y café para llevar.',dr:'inc',p:[6,12],m:'Paul Porte Maillot, Paris'},
-  {c:'hotel',n:'La Maison du Chocolat / Café cercano',d:'Chocolate caliente espeso, repostería y cafés.',dr:'inc',p:[5,10],m:'Avenue de la Grande Armee, Paris'},
+  {c:'hotel',n:'La Maison du Chocolat / Café',d:'Chocolate caliente espeso, repostería y cafés.',dr:'inc',p:[5,10],m:'Avenue de la Grande Armee, Paris'},
   {c:'hotel',n:'Vapiano / Italiano Grande Armée',d:'Pastas frescas, lasaña y pizzas al momento.',dr:'sep',p:[13,20],m:'Avenue de la Grande Armee, Paris'},
   {c:'hotel',n:'Carrefour Express (Porte Maillot)',d:'Supermercado para agua, jugos, frutas, queso y snacks.',dr:'sep',p:[3,10],m:'Carrefour Express Porte Maillot, Paris'},
   {c:'hotel',n:'McDonald\'s / Burger King Maillot',d:'Hamburguesas, pollo y papas (pantallas en español).',dr:'inc',p:[9,13],m:'McDonalds Porte Maillot, Paris'},
   {c:'hotel',n:'Le Ballon des Ternes',d:'Brasserie de barrio cerca del hotel, carnes y papas fritas.',dr:'sep',p:[18,30],m:'Le Ballon des Ternes, Paris'},
   {c:'hotel',n:'Boulangerie Eric Kayser',d:'Pan artesanal, sándwiches calientes y postres frescos.',dr:'inc',p:[7,12],m:'Eric Kayser Porte Maillot, Paris'},
   {c:'hotel',n:'Starbucks Porte Maillot',d:'Café americano, té y chocolate caliente con Wi-Fi.',dr:'inc',p:[5,9],m:'Starbucks Porte Maillot, Paris'},
-  {c:'casera',n:'Bœuf Bourguignon',d:'Carne de res guisada a fuego lento en vino tinto con zanahoria y papa (muy suave, caliente).',dr:'sep',p:[17,24]},
-  {c:'casera',n:'Blanquette de veau',d:'Ternera en salsa blanca cremosa acompañada casi siempre de arroz blanco.',dr:'sep',p:[16,23]},
+  {c:'casera',n:'Bœuf Bourguignon',d:'Carne de res guisada a fuego lento en vino tinto con zanahoria y papa.',dr:'sep',p:[17,24]},
+  {c:'casera',n:'Blanquette de veau',d:'Ternera en salsa blanca cremosa acompañada de arroz blanco.',dr:'sep',p:[16,23]},
   {c:'casera',n:'Hachis Parmentier',d:'Pastel de carne molida con puré de papa gratinado al horno.',dr:'sep',p:[13,18]},
   {c:'casera',n:'Cordon Bleu',d:'Milanesa de pollo empanizada rellena de jamón y queso derretido.',dr:'sep',p:[13,18]},
-  {c:'casera',n:'Quiche Lorraine',d:'Tarta salada de huevo, crema y tocineta. La venden tibia en panaderías.',dr:'sep',p:[4,6]},
-  {c:'casera',n:'Gratin Dauphinois',d:'Papas en láminas horneadas con crema y queso gratinado.',dr:'sep',p:[6,10]},
-  {c:'casera',n:'Saucisse-Purée',d:'Salchicha artesanal a la plancha con puré de papa y salsa de carne.',dr:'sep',p:[11,16]},
-  {c:'rapido',n:'French Tacos (O\'Tacos)',d:'Tortilla sellada a la plancha con pollo/carne, papas fritas por dentro y salsa de queso.',dr:'inc',p:[8,11]},
-  {c:'rapido',n:'Sándwich de Boulangerie',d:'Pan baguette con pollo, lechuga, tomate y mayonesa, o jamón y mantequilla.',dr:'inc',p:[7,11]},
-  {c:'rapido',n:'Kebab / Grec',d:'Pan relleno de carne a la plancha tipo shawarma, ensalada, salsa blanca y papas.',dr:'inc',p:[8,10]},
-  {c:'rapido',n:'Bouillon Chartier',d:'Restaurante tradicional enorme y baratísimo (pollo asado, bistec, pastas).',dr:'sep',p:[10,16],m:'Bouillon Chartier, Paris'},
-  {c:'rapido',n:'Bouillon Pigalle',d:'Clásico económico cerca de Montmartre, ideal para comer abundante.',dr:'sep',p:[11,17],m:'Bouillon Pigalle, Paris'},
+  {c:'casera',n:'Quiche Lorraine',d:'Tarta salada de huevo, crema y tocineta.',dr:'sep',p:[4,6]},
+  {c:'rapido',n:'French Tacos (O\'Tacos)',d:'Tortilla sellada con pollo/carne, papas fritas por dentro y salsa de queso.',dr:'inc',p:[8,11]},
+  {c:'rapido',n:'Sándwich de Boulangerie',d:'Pan baguette con pollo o jamón y mantequilla.',dr:'inc',p:[7,11]},
+  {c:'rapido',n:'Kebab / Grec',d:'Pan relleno de carne a la plancha tipo shawarma, ensalada y papas.',dr:'inc',p:[8,10]},
+  {c:'rapido',n:'Bouillon Chartier',d:'Restaurante tradicional enorme y económico.',dr:'sep',p:[10,16],m:'Bouillon Chartier, Paris'},
+  {c:'rapido',n:'Bouillon Pigalle',d:'Clásico económico cerca de Montmartre.',dr:'sep',p:[11,17],m:'Bouillon Pigalle, Paris'},
   {c:'ve',n:'Ají Dulce',d:'Arepas, tequeños, patacones y empanadas venezolanas.',dr:'sep',p:[12,18],m:'Aji Dulce, Paris'},
   {c:'ve',n:'Bululú',d:'Arepas bien resueltas, pabellón y cachapas.',dr:'sep',p:[12,18],m:'Bululu Arepera, Paris'},
   {c:'ve',n:'Totuma',d:'Arepería moderna con tequeños y jugos naturales.',dr:'sep',p:[12,18],m:'Totuma, Paris'},
-  {c:'otros',n:'Pantallas táctiles (McDonald\'s/BK)',d:'Cambia el idioma a español en la pantalla y paga con tarjeta sin estrés.',dr:'inc',p:[9,13]},
-  {c:'otros',n:'Trattorias italianas',d:'Pasta bolognaise, lasaña o pizza margherita/pepperoni. Nunca fallan.',dr:'sep',p:[13,20]},
-  {c:'otros',n:'Monoprix / Franprix',d:'Supermercados de esquina ideales para ahorrar en agua y snacks de Disney.',dr:'sep',p:[3,10]},
+  {c:'otros',n:'Trattorias italianas',d:'Pasta bolognaise, lasaña o pizza margherita/pepperoni.',dr:'sep',p:[13,20]},
+  {c:'otros',n:'Monoprix / Franprix',d:'Supermercados de esquina para agua y snacks de Disney.',dr:'sep',p:[3,10]},
   {c:'postre',n:'Pain au chocolat',d:'Pan hojaldrado tibio relleno de barras de chocolate.',dr:'sep',p:[1.6,2.5]},
-  {c:'postre',n:'Croissant aux amandes',d:'Croissant relleno y cubierto con crema de almendras horneada.',dr:'sep',p:[2.5,4]},
-  {c:'postre',n:'Éclair au chocolat',d:'Masa tipo profiterol alargada rellena de crema pastelera de chocolate.',dr:'sep',p:[3.5,5]},
-  {c:'postre',n:'Chocolat chaud',d:'Chocolate caliente espeso y cremoso, perfecto para el frío de enero.',dr:'inc',p:[4.5,6.5]}
+  {c:'postre',n:'Croissant aux amandes',d:'Croissant relleno y cubierto con crema de almendras.',dr:'sep',p:[2.5,4]},
+  {c:'postre',n:'Chocolat chaud',d:'Chocolate caliente espeso y cremoso.',dr:'inc',p:[4.5,6.5]}
 ];
 
 const PHRASES = [
   {c:'Básicas',es:'Hola / Buenos días',fr:'Bonjour',pr:'Bon-yur'},
-  {c:'Básicas',es:'Buenas noches',fr:'Bonsoir',pr:'Bon-suar'},
-  {c:'Básicas',es:'Por favor',fr:'S\'il vous plaît',pr:'Sil vu ple'},
   {c:'Básicas',es:'Muchas gracias',fr:'Merci beaucoup',pr:'Mer-sí bo-kú'},
-  {c:'Básicas',es:'Disculpe / Perdón',fr:'Excusez-moi',pr:'Ex-kiu-zé mua'},
+  {c:'Básicas',es:'Por favor',fr:'S\'il vous plaît',pr:'Sil vu ple'},
   {c:'Básicas',es:'¿Habla español o inglés?',fr:'Parlez-vous espagnol ou anglais ?',pr:'Par-lé vu es-pa-ñol u an-glé?'},
+  {c:'Hotel/Taxi',es:'Reservar taxi oficial a las 05:00 AM en recepción',fr:'Bonjour, pouvez-vous réserver un taxi officiel pour demain matin à 5h00 vers l\'aéroport CDG, s\'il vous plaît ?',pr:'Bon-yur, pu-vé vu re-zer-vé an ta-xí...?'},
   {c:'Hotel/Taxi',es:'Dejar maletas en consigna antes de las 3:00 pm',fr:'Bonjour, nous avons une réservation. Nous pouvons laisser nos bagages en consigne en attendant le check-in à 15h ?',pr:'Bon-yur, nu za-vón iun re-zer-va-sión...'},
-  {c:'Hotel/Taxi',es:'Pedir tarifa fija oficial en taxi CDG (56 €)',fr:'Bonjour, est-ce bien le tarif forfaitaire officiel de 56 € vers la Rive Droite ?',pr:'Bon-yur, es bien le ta-rif for-fe-ter...?'},
+  {c:'Hotel/Taxi',es:'Tarifa fija 56 € taxi CDG',fr:'Bonjour, est-ce bien le tarif forfaitaire officiel de 56 € vers la Rive Droite ?',pr:'Bon-yur, es bien le ta-rif for-fe-ter...?'},
   {c:'Hotel/Taxi',es:'Lléveme a este hotel, por favor',fr:HOTEL_FR,pr:'Bon-yur, ye vu-dré a-lé...'},
-  {c:'Hotel/Taxi',es:'Tenemos una reserva a nombre de...',fr:'Nous avons une réservation au nom de...',pr:'Nu za-vón iun re-zer-va-sión...'},
   {c:'Restaurantes',es:'Una mesa para dos, por favor',fr:'Une table pour deux, s\'il vous plaît',pr:'Iun ta-bl pur de'},
   {c:'Restaurantes',es:'Una jarra de agua gratis, por favor',fr:'Une carafe d\'eau, s\'il vous plaît',pr:'Iun ca-raf dó, sil vu ple'},
   {c:'Restaurantes',es:'La cuenta, por favor',fr:'L\'addition, s\'il vous plaît',pr:'La-di-sión, sil vu ple'},
-  {c:'Restaurantes',es:'¿Tiene menú en español?',fr:'Avez-vous le menu en espagnol ?',pr:'A-vé vu le me-niú an es-pa-ñol?'},
-  {c:'Compras/Tax-Free',es:'¿Cuánto cuesta esto?',fr:'Combien coûte ceci ?',pr:'Com-bién cut se-sí?'},
   {c:'Compras/Tax-Free',es:'¿Hacen formulario de Tax-Free?',fr:'Faites-vous la détaxe, s\'il vous plaît ?',pr:'Fet vu la de-tax?'},
-  {c:'Compras/Tax-Free',es:'Pago con tarjeta',fr:'Je paie par carte',pr:'Ye pé par cart'},
   {c:'Metro/Calle',es:'¿Dónde está el metro más cercano?',fr:'Où est le métro le plus proche ?',pr:'U é le me-tró le pliu prosh?'},
-  {c:'Metro/Calle',es:'¿Este tren va a...?',fr:'Est-ce que ce train va à... ?',pr:'Es ke se tran va a...?'},
   {c:'Metro/Calle',es:'¿Dónde está el baño?',fr:'Où sont les toilettes, s\'il vous plaît ?',pr:'U son le tua-let?'},
   {c:'Emergencias',es:'¡Ayuda, por favor!',fr:'Au secours, s\'il vous plaît !',pr:'O se-cur!'},
-  {c:'Emergencias',es:'Necesito un médico',fr:'J\'ai besoin d\'un médecin',pr:'Yé be-suán dan med-san'},
-  {c:'Emergencias',es:'Me robaron / Perdí mi pasaporte',fr:'On m\'a volé / J\'ai perdu mon passeport',pr:'On ma vo-lé / Yé per-diú...'}
+  {c:'Emergencias',es:'Necesito un médico',fr:'J\'ai besoin d\'un médecin',pr:'Yé be-suán dan med-san'}
 ];
 
 function defaultState(){
@@ -533,105 +668,102 @@ function defaultState(){
     foodMult:2,
     fCat:'Todas',
     fPay:'Todos',
-    expenses:[],
+    gTab:'resumen',
+    reserved:{crucero:false,orsay:false,sainte:false,louvre:false,disney:false,arco:false,navigo:false},
+    expenses:[
+      {id:'fixed-boletos',desc:'Boletos de avión (2 pers.)',amt:4260,cur:'USD',cat:'Vuelos',pay:'tarjeta',date:'2027-01-04',note:'Costo fijo predeterminado'},
+      {id:'fixed-hotel',desc:'Hotel Le 10 BIS',amt:1025,cur:'USD',cat:'Alojamiento',pay:'tarjeta',date:'2027-01-04',note:'Costo fijo predeterminado'}
+    ],
     taxFree:[],
     gifts:[],
     ins:{pol:'',tel:'',med:'Tipo sangre: / Alergias: Ninguna (Aucune allergie)'},
-    flight:{info:'Ida: 4 Ene 2027 · Regreso: 11 Ene 2027',bag23R:'0',bag23A:'0',bag10R:'0',bag10A:'0'},
+    flight:{info:'Ida: Lun 4 Ene · Regreso: Lun 11 Ene, 09:00 AM (CDG) — salir 05:00–05:15 AM',bag23R:'0',bag23A:'0',bag10R:'0',bag10A:'0'},
     vault:[
-      {k:'Vuelo Avianca',v:''},
-      {k:'Hotel Le 10 BIS',v:''},
-      {k:'Museo del Louvre',v:''},
-      {k:'Musée d\'Orsay',v:''},
-      {k:'Sainte-Chapelle',v:''},
-      {k:'Disneyland Paris',v:''},
-      {k:'Bateaux-Mouches',v:''}
+      {k:'Vuelo Avianca',v:''},{k:'Hotel Le 10 BIS',v:''},{k:'Museo del Louvre',v:''},
+      {k:'Musée d\'Orsay',v:''},{k:'Sainte-Chapelle',v:''},{k:'Disneyland Paris',v:''},{k:'Bateaux-Mouches',v:''}
     ],
     checks:{
-      entradas:[
-        {id:'e1',t:'Museo del Louvre (32 € adultos no UE/EEE)',u:'https://www.ticketlouvre.fr/',ok:false},
-        {id:'e2',t:'Musée d\'Orsay (16–17.50 €)',u:'https://www.musee-orsay.fr/',ok:false},
-        {id:'e3',t:'Sainte-Chapelle (~13 €)',u:'https://www.sainte-chapelle.fr/',ok:false},
-        {id:'e4',t:'Disneyland Paris (56–124 €)',u:'https://www.disneylandparis.com/',ok:false},
-        {id:'e5',t:'Bateaux-Mouches (17 € paseo / 90–170 € cena)',u:'https://www.bateaux-mouches.fr/',ok:false},
-        {id:'e6',t:'Arco del Triunfo (18 € subir, opcional)',u:'https://www.paris-arc-de-triomphe.fr/',ok:false}
-      ],
-      antes:[
-        {id:'a1',t:'Avisar al banco sobre viaje internacional',ok:false},
-        {id:'a2',t:'Activar eSIM con datos para Francia',ok:false},
-        {id:'a3',t:'Instalar apps: Bolt, Uber, FreeNow y Google Maps offline',ok:false},
-        {id:'a4',t:'Descargar idioma francés en Google Translate',ok:false},
-        {id:'a5',t:'Imprimir seguro Schengen y llevar fotos 25×30 mm (Navigo)',ok:false}
+      docs:[
+        {id:'d1',t:'Pasaportes vigentes (mínimo 6 meses)',ok:false},
+        {id:'d2',t:'Seguro de viaje y reservas impresas/offline',ok:false},
+        {id:'d3',t:'Foto tipo carnet para Navigo Découverte',ok:false},
+        {id:'d4',t:'Louvre 32 € (no UE/EEE)',ok:false},
+        {id:'d5',t:'Confirmar taxi 05:00 AM en recepción el domingo 10',ok:false},
+        {id:'d6',t:'Recibos Tax-Free PABLO listos antes de facturar maletas',ok:false}
       ],
       maleta:[
         {id:'m1',t:'Abrigo térmico impermeable / plumífero',ok:false},
         {id:'m2',t:'Camisas y pantalones térmicos',ok:false},
         {id:'m3',t:'Bufanda, gorro y guantes táctiles',ok:false},
         {id:'m4',t:'Zapatos cómodos resistentes a lluvia',ok:false},
-        {id:'m5',t:'Adaptador de enchufe europeo (Tipo C/E) + Power bank',ok:false},
-        {id:'m6',t:'Paraguas compacto y bálsamo labial',ok:false}
+        {id:'m5',t:'Snacks de madrugada',ok:false}
+      ],
+      apps:[
+        {id:'a1',t:'Avisar al banco sobre viaje internacional',ok:false},
+        {id:'a2',t:'Activar eSIM con datos para Francia',ok:false},
+        {id:'a3',t:'Instalar Bolt, Uber, FreeNow y Google Maps offline',ok:false},
+        {id:'a4',t:'Adaptador europeo (Tipo C/E) + Power bank',ok:false},
+        {id:'a5',t:'Descargar idioma francés offline para audio (Android/iOS)',ok:false}
       ],
       fotos:[
         {id:'f1',t:'Trocadéro + parpadeo Torre Eiffel (18:00, Día 1)',ok:false},
-        {id:'f2',t:'Vitrales de Sainte-Chapelle y Pont Alexandre III (Día 2)',ok:false},
+        {id:'f2',t:'Vitrales Sainte-Chapelle y Pont Alexandre III (Día 2)',ok:false},
         {id:'f3',t:'Video Metro L6 Passy a Bir-Hakeim, lado izq. (Día 2)',ok:false},
         {id:'f4',t:'Pirámide del Louvre y cúpula Galeries Lafayette (Día 3)',ok:false},
-        {id:'f5',t:'Sacré-Cœur y Place des Vosges en Le Marais (Día 4)',ok:false},
-        {id:'f6',t:'Castillo de Disney iluminado (noche, Día 5)',ok:false}
+        {id:'f5',t:'Sacré-Cœur y Place des Vosges (Día 4)',ok:false},
+        {id:'f6',t:'Castillo de Disney iluminado (Día 5)',ok:false}
       ]
     }
   };
+}
+
+function loadState(){
+  let st = defaultState();
+  try{
+    const raw = localStorage.getItem(KEY) || localStorage.getItem('paris2027_ra_v8') || localStorage.getItem('paris2027_ra_v7');
+    if(raw){
+      const d = JSON.parse(raw);
+      st = Object.assign({}, defaultState(), d);
+      st.ins = Object.assign({}, defaultState().ins, d.ins||{});
+      st.flight = Object.assign({}, defaultState().flight, d.flight||{});
+      st.checks = Object.assign({}, defaultState().checks, d.checks||{});
+    }
+  }catch(e){}
+  if(!Array.isArray(st.expenses)) st.expenses = [];
+  st.expenses.forEach(function(e,i){ if(!e.id) e.id = 'exp_'+Date.now()+'_'+i; });
+  if(!st.expenses.some(function(e){ return e.id==='fixed-boletos' || e.cat==='Vuelos'; })){
+    st.expenses.unshift({id:'fixed-boletos',desc:'Boletos de avión (2 pers.)',amt:4260,cur:'USD',cat:'Vuelos',pay:'tarjeta',date:'2027-01-04',note:'Costo fijo predeterminado'});
+  }
+  if(!st.expenses.some(function(e){ return e.id==='fixed-hotel' || e.cat==='Alojamiento'; })){
+    st.expenses.unshift({id:'fixed-hotel',desc:'Hotel Le 10 BIS',amt:1025,cur:'USD',cat:'Alojamiento',pay:'tarjeta',date:'2027-01-04',note:'Costo fijo predeterminado'});
+  }
+  if(!Array.isArray(st.taxFree)) st.taxFree = [];
+  if(!Array.isArray(st.gifts)) st.gifts = [];
+  if(!Array.isArray(st.vault) || !st.vault.length) st.vault = defaultState().vault;
+  if(!st.gTab) st.gTab = 'resumen';
+  st.reserved = Object.assign({crucero:false,orsay:false,sainte:false,louvre:false,disney:false,arco:false,navigo:false}, st.reserved||{});
+  return st;
 }
 
 let S = loadState();
 let curTab = 'inicio';
 let curDay = 1;
 let curFoodCat = 'Todas';
+let curFoodQ = '';
 let curPhraseCat = 'Todas';
+let curPhraseQ = '';
 let curSizeTab = 'zap';
 let lastUndo = null;
 let toastTimer = null;
-let curAudio = null;
 
-function loadState(){
-  try{
-    const raw = localStorage.getItem(KEY);
-    if(!raw) return defaultState();
-    const d = JSON.parse(raw);
-    const def = defaultState();
-    const st = Object.assign({}, def, d);
-    st.ins = Object.assign({}, def.ins, d.ins||{});
-    st.flight = Object.assign({}, def.flight, d.flight||{});
-    st.checks = Object.assign({}, def.checks, d.checks||{});
-    if(!Array.isArray(st.expenses)) st.expenses = [];
-    st.expenses.forEach(function(e,i){ if(!e.id) e.id = 'exp_'+Date.now()+'_'+i; });
-    if(!Array.isArray(st.taxFree)) st.taxFree = [];
-    if(!Array.isArray(st.gifts)) st.gifts = [];
-    if(!Array.isArray(st.vault) || !st.vault.length) st.vault = def.vault;
-    return st;
-  }catch(e){
-    return defaultState();
-  }
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+function esc(s){
+  return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
 }
-
-function save(){
-  try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){}
-}
-
-function escapeHtml(s){
-  return String(s==null?'':s)
-    .replace(/&/g,'&amp;')
-    .replace(/</g,'&lt;')
-    .replace(/>/g,'&gt;')
-    .replace(/"/g,'&quot;')
-    .replace(/'/g,'&#39;');
-}
-
 function num(v){
   const n = parseFloat(String(v==null?'':v).replace(',','.').replace(/[^0-9.-]/g,''));
   return isNaN(n)?0:n;
 }
-
 function fEur(v){ return (Math.round(v*100)/100).toFixed(2).replace('.00','')+' €'; }
 function fUsd(v){ return '$'+(Math.round(v*100)/100).toFixed(2).replace('.00',''); }
 function fPair(eur){ return fEur(eur)+' <span class="muted">('+fUsd(eur*S.rate)+')</span>'; }
@@ -648,11 +780,10 @@ function drBadge(dr){
   return '';
 }
 function fmtStep(txt){
-  let h = escapeHtml(txt).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\*(.+?)\*/g,'<em>$1</em>');
+  let h = esc(txt).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\*(.+?)\*/g,'<em>$1</em>');
   h = h.replace(/\{([A-Z0-9]+)\}/g,function(_,k){
     const b = BADGES[k];
-    if(!b) return k;
-    return '<span class="'+b[0]+'" style="background:'+b[1]+';color:'+b[2]+'">'+b[3]+'</span>';
+    return b ? '<span class="'+b[0]+'" style="background:'+b[1]+';color:'+b[2]+'">'+b[3]+'</span>' : k;
   });
   return h;
 }
@@ -661,81 +792,20 @@ function todayIso(){
   const d = new Date();
   return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 }
-
 function applyTheme(){
   document.documentElement.classList.toggle('dark', !!S.dark);
   const b = document.getElementById('themeBtn');
   if(b) b.textContent = S.dark ? '☀️' : '🌙';
 }
-
 function showToast(msg, undoFn){
   const t = document.getElementById('toast');
-  const m = document.getElementById('toastMsg');
-  const u = document.getElementById('toastUndo');
-  m.textContent = msg;
+  document.getElementById('toastMsg').textContent = msg;
   lastUndo = undoFn || null;
-  u.classList.toggle('hidden', !undoFn);
+  document.getElementById('toastUndo').classList.toggle('hidden', !undoFn);
   t.classList.add('show');
   clearTimeout(toastTimer);
   toastTimer = setTimeout(function(){ t.classList.remove('show'); lastUndo=null; }, 4200);
 }
-
-function copyTxt(txt, msg){
-  try{
-    const ta = document.createElement('textarea');
-    ta.value = txt;
-    ta.style.position = 'fixed';
-    ta.style.opacity = '0';
-    document.body.appendChild(ta);
-    ta.select();
-    document.execCommand('copy');
-    document.body.removeChild(ta);
-    showToast(msg || 'Copiado');
-  }catch(e){
-    showToast('No se pudo copiar');
-  }
-}
-
-function stopAudio(){
-  try{ if(curAudio){ curAudio.pause(); curAudio = null; } }catch(e){}
-  try{ if(window.speechSynthesis) window.speechSynthesis.cancel(); }catch(e){}
-  const ind = document.getElementById('audioStatus');
-  if(ind) ind.textContent = '';
-}
-
-function playFr(text, rate){
-  stopAudio();
-  const ind = document.getElementById('audioStatus');
-  if(ind) ind.textContent = '🔊 Reproduciendo...';
-  const r = rate || 1.0;
-  const fallback = function(){
-    try{
-      if(window.speechSynthesis){
-        const u = new SpeechSynthesisUtterance(text);
-        u.lang = 'fr-FR';
-        u.rate = r;
-        u.onend = function(){ if(ind) ind.textContent=''; };
-        u.onerror = function(){ if(ind) ind.textContent='Sin audio offline. Usa Google Translate.'; };
-        window.speechSynthesis.speak(u);
-        return;
-      }
-    }catch(e){}
-    if(ind) ind.textContent = 'Sin audio disponible. Usa Google Translate.';
-  };
-  try{
-    const url = 'https://translate.google.com/translate_tts?ie=UTF-8&tl=fr&client=tw-ob&q='+encodeURIComponent(text);
-    const a = new Audio(url);
-    a.playbackRate = r;
-    curAudio = a;
-    a.onended = function(){ if(ind) ind.textContent=''; };
-    a.onerror = fallback;
-    const pr = a.play();
-    if(pr && typeof pr.catch==='function') pr.catch(fallback);
-  }catch(e){
-    fallback();
-  }
-}
-
 function openModal(html){
   document.getElementById('modalBox').innerHTML = html;
   document.getElementById('modalBg').classList.add('open');
@@ -743,35 +813,78 @@ function openModal(html){
 function closeModal(){
   stopAudio();
   document.getElementById('modalBg').classList.remove('open');
-  document.getElementById('modalBox').innerHTML = '';
+}
+function copyTxt(txt, msg){
+  const done = function(){ showToast(msg||'Copiado'); };
+  try{
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(done).catch(function(){ fallbackCopy(txt,done); });
+    }else fallbackCopy(txt,done);
+  }catch(e){ fallbackCopy(txt,done); }
+}
+function fallbackCopy(txt, cb){
+  try{
+    const ta = document.createElement('textarea');
+    ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.focus(); ta.select();
+    document.execCommand('copy'); document.body.removeChild(ta); cb();
+  }catch(e){ showToast('No se pudo copiar'); }
+}
+
+function stopAudio(){
+  try{ if(window.speechSynthesis) window.speechSynthesis.cancel(); }catch(e){}
+  const ind = document.getElementById('audioStatus');
+  if(ind) ind.textContent = '';
+}
+function playFr(text, rate){
+  const ind = document.getElementById('audioStatus');
+  const gtUrl = 'https://translate.google.com/?sl=fr&tl=es&text='+encodeURIComponent(text);
+  try{
+    if(!window.speechSynthesis){
+      if(ind) ind.innerHTML = 'Audio no disponible. <a href="'+gtUrl+'" target="_blank" rel="noopener" style="color:var(--paris);text-decoration:underline">Escuchar en Google Translate</a>';
+      showToast('Usa Google Translate para escuchar');
+      return;
+    }
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'fr-FR';
+    u.rate = rate || 0.95;
+    u.volume = 1;
+    const voices = window.speechSynthesis.getVoices() || [];
+    const frVoice = voices.find(function(v){ return v.lang && v.lang.toLowerCase().startsWith('fr'); });
+    if(frVoice) u.voice = frVoice;
+    if(ind) ind.textContent = frVoice ? '🔊 Reproduciendo...' : '⚠️ Probando voz del sistema (sin voz francesa offline)';
+    u.onend = function(){ if(ind) ind.textContent = ''; };
+    u.onerror = function(){
+      if(ind) ind.innerHTML = 'Audio bloqueado. <a href="'+gtUrl+'" target="_blank" rel="noopener" style="color:var(--paris);text-decoration:underline">Abrir en Google Translate</a>';
+    };
+    window.speechSynthesis.resume();
+    window.speechSynthesis.speak(u);
+  }catch(e){
+    if(ind) ind.innerHTML = 'Audio no disponible. <a href="'+gtUrl+'" target="_blank" rel="noopener" style="color:var(--paris);text-decoration:underline">Abrir en Google Translate</a>';
+  }
 }
 
 function fmtClock(tz, offMin){
   const now = new Date();
   try{
-    const parts = new Intl.DateTimeFormat('es-ES',{
-      timeZone:tz,hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false
-    }).formatToParts(now);
-    const map = {};
-    parts.forEach(function(p){ map[p.type]=p.value; });
-    const dt = new Intl.DateTimeFormat('es-ES',{
-      timeZone:tz,weekday:'short',day:'numeric',month:'short'
-    }).format(now);
-    return {hm:map.hour+':'+map.minute,s:map.second,dt:dt};
+    const parts = new Intl.DateTimeFormat('en-GB',{timeZone:tz,hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).formatToParts(now);
+    const get = function(tp){ const p = parts.find(function(x){ return x.type===tp; }); return p ? p.value : '00'; };
+    const dt = new Intl.DateTimeFormat('es-ES',{timeZone:tz,weekday:'short',day:'2-digit',month:'short'}).format(now);
+    return {hm:get('hour')+':'+get('minute'), s:get('second'), dt:dt};
   }catch(e){
-    const d = new Date(now.getTime() + (offMin + now.getTimezoneOffset())*60000);
-    const p = function(n){ return String(n).padStart(2,'0'); };
-    const ds = ['dom','lun','mar','mié','jue','vie','sáb'][d.getDay()];
-    return {hm:p(d.getHours())+':'+p(d.getMinutes()),s:p(d.getSeconds()),dt:ds+' '+d.getDate()+'/'+(d.getMonth()+1)};
+    const d = new Date(now.getTime() + (now.getTimezoneOffset()+offMin)*60000);
+    return {
+      hm:String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'),
+      s:String(d.getSeconds()).padStart(2,'0'),
+      dt:d.getDate()+'/'+(d.getMonth()+1)
+    };
   }
 }
-
 function tickClocks(){
-  const cp = document.getElementById('clkP');
-  const cv = document.getElementById('clkV');
+  const cp = document.getElementById('clkP'), cv = document.getElementById('clkV');
   if(cp && cv){
-    const p = fmtClock('Europe/Paris', 60);
-    const v = fmtClock('America/Caracas', -240);
+    const p = fmtClock('Europe/Paris', 60), v = fmtClock('America/Caracas', -240);
     cp.innerHTML = p.hm+'<span class="clock-sec">:'+p.s+'</span>';
     document.getElementById('dtP').textContent = p.dt;
     cv.innerHTML = v.hm+'<span class="clock-sec">:'+v.s+'</span>';
@@ -779,35 +892,36 @@ function tickClocks(){
   }
   const cd = document.getElementById('cdBox');
   if(cd){
-    const target = Date.UTC(2027,0,4,8,0,0);
-    const diff = target - Date.now();
+    const diff = Date.UTC(2027,0,4,8,0,0) - Date.now();
     if(diff <= 0){
-      cd.innerHTML = '<div class="tc b sm" style="color:var(--gold)">🎉 ¡Ya están en París! ¡Feliz viaje!</div>';
+      cd.innerHTML = '<div class="tc b sm" style="color:var(--gold-light)">🎉 ¡Ya están en París! ¡Feliz viaje!</div>';
     }else{
-      const d = Math.floor(diff/86400000);
-      const h = Math.floor((diff%86400000)/3600000);
-      const m = Math.floor((diff%3600000)/60000);
-      const s = Math.floor((diff%60000)/1000);
       cd.innerHTML = '<div class="g2" style="grid-template-columns:repeat(4,minmax(0,1fr));text-align:center">'
-        +'<div><div class="cd-num">'+d+'</div><div class="cd-lbl">Días</div></div>'
-        +'<div><div class="cd-num">'+String(h).padStart(2,'0')+'</div><div class="cd-lbl">Hrs</div></div>'
-        +'<div><div class="cd-num">'+String(m).padStart(2,'0')+'</div><div class="cd-lbl">Min</div></div>'
-        +'<div><div class="cd-num">'+String(s).padStart(2,'0')+'</div><div class="cd-lbl">Seg</div></div>'
-        +'</div>';
+        +'<div><div class="cd-num">'+Math.floor(diff/86400000)+'</div><div class="cd-lbl">Días</div></div>'
+        +'<div><div class="cd-num">'+String(Math.floor((diff%86400000)/3600000)).padStart(2,'0')+'</div><div class="cd-lbl">Hrs</div></div>'
+        +'<div><div class="cd-num">'+String(Math.floor((diff%3600000)/60000)).padStart(2,'0')+'</div><div class="cd-lbl">Min</div></div>'
+        +'<div><div class="cd-num">'+String(Math.floor((diff%60000)/1000)).padStart(2,'0')+'</div><div class="cd-lbl">Seg</div></div></div>';
     }
   }
 }
 
 function renderInicio(){
-  const w23R = num(S.flight.bag23R), w23A = num(S.flight.bag23A);
-  const w10R = num(S.flight.bag10R), w10A = num(S.flight.bag10A);
+  const w23R = num(S.flight.bag23R), w23A = num(S.flight.bag23A), w10R = num(S.flight.bag10R), w10A = num(S.flight.bag10A);
   const warnBag = (w23R>23||w23A>23||w10R>10||w10A>10)
-    ? '<div class="card err xs b mt8" style="padding:8px">⚠️ Alguna maleta supera el límite (23 kg facturada / 10 kg cabina).</div>' : '';
-
+    ? '<div class="card err xs b mt8" style="padding:9px">⚠️ Alguna maleta supera el límite (23 kg facturada / 10 kg cabina).</div>' : '';
+  const ticketsHtml = TICKET_LINKS.map(function(tk){
+    const on = !!S.reserved[tk.rk];
+    return '<div class="ticket-row">'
+      +'<div class="f1"><div class="sm b wrap">'+esc(tk.n)+'</div><div class="xs muted wrap">'+esc(tk.p)+'</div></div>'
+      +'<div class="row nw s0">'
+        +'<button type="button" class="res-pill'+(on?' on':'')+'" data-action="toggle-res-home" data-rk="'+tk.rk+'">'+(on?'✅':'⏳')+'</button>'
+        +'<a href="'+esc(tk.u)+'" target="_blank" rel="noopener" class="btn sm pri">🎟️ Ir</a>'
+      +'</div></div>';
+  }).join('');
   const vaultHtml = S.vault.map(function(it,idx){
     return '<div class="row nw mt8">'
-      +'<div class="f1"><label class="lbl">'+escapeHtml(it.k)+'</label>'
-      +'<input type="text" value="'+escapeHtml(it.v)+'" placeholder="Código de reserva" data-bind="vault" data-idx="'+idx+'"></div>'
+      +'<div class="f1"><label class="lbl">'+esc(it.k)+'</label>'
+      +'<input type="text" value="'+esc(it.v)+'" placeholder="Código de reserva" data-bind="vault" data-idx="'+idx+'"></div>'
       +'<button type="button" class="btn sm s0" style="margin-top:16px" data-action="copy-vault" data-idx="'+idx+'">📋</button>'
       +'</div>';
   }).join('');
@@ -815,77 +929,83 @@ function renderInicio(){
   document.getElementById('tab-inicio').innerHTML =
     '<div class="card navy">'
       +'<div class="g2">'
-        +'<div class="clock-box"><div class="clock-lbl">🇫🇷 París (UTC+1)</div><div class="clock-time" id="clkP">--:--</div><div class="clock-dt" id="dtP">--</div></div>'
-        +'<div class="clock-box"><div class="clock-lbl">🇻🇪 Venezuela (UTC-4)</div><div class="clock-time" id="clkV">--:--</div><div class="clock-dt" id="dtV">--</div></div>'
+        +'<div class="clock-box"><div class="clock-lbl">🇫🇷 París (CET +1)</div><div class="clock-time" id="clkP">--:--</div><div class="clock-dt" id="dtP">--</div></div>'
+        +'<div class="clock-box"><div class="clock-lbl">🇻🇪 Venezuela (-4)</div><div class="clock-time" id="clkV">--:--</div><div class="clock-dt" id="dtV">--</div></div>'
       +'</div>'
       +'<div class="mt12" id="cdBox"></div>'
     +'</div>'
-
     +'<div class="card">'
       +'<div class="ct"><span>🏨 Hotel Le 10 BIS</span><span class="badge b-inc">Base</span></div>'
-      +'<div class="xs muted wrap">'+escapeHtml(HOTEL_ADDR)+' · Porte Maillot (4 min) · '+escapeHtml(HOTEL_TEL)+'</div>'
+      +'<div class="xs muted wrap">'+esc(HOTEL_ADDR)+' · Porte Maillot (4 min) · '+esc(HOTEL_TEL)+'</div>'
       +'<div class="g3 mt8">'
-        +'<button type="button" class="btn sm" data-action="copy" data-txt="'+escapeHtml('Hotel Le 10 BIS, '+HOTEL_ADDR)+'" data-msg="Dirección copiada">📋 Copiar</button>'
+        +'<button type="button" class="btn sm" data-action="copy" data-txt="'+esc('Hotel Le 10 BIS, '+HOTEL_ADDR)+'" data-msg="Dirección copiada">📋 Copiar</button>'
         +'<a href="tel:+33182283510" class="btn sm">📞 Llamar</a>'
-        +'<a href="'+mapsUrl('Hotel Le 10 BIS, '+HOTEL_ADDR)+'" target="_blank" rel="noopener noreferrer" class="btn sm pri">📍 Llévame</a>'
+        +'<a href="'+mapsUrl('Hotel Le 10 BIS, '+HOTEL_ADDR)+'" target="_blank" rel="noopener" class="btn sm pri">📍 Llévame</a>'
       +'</div>'
-      +'<button type="button" class="btn gold full mt8" data-action="taxi-modal">🚕 Llévame al hotel (Pantalla grande)</button>'
+      +'<button type="button" class="btn gold full touch mt8" data-action="taxi-modal">🚕 Pantalla gigante para taxi</button>'
     +'</div>'
-
-    +'<div class="card gold xs wrap">'
-      +'<strong>🚇 Aviso Navigo Découverte Semaine:</strong> Del <strong>lunes 4 al domingo 10 de enero</strong> cubre toda la semana (zonas 1–5: CDG, Disney, metros y funicular). <strong>Lleva foto tipo carnet 25×30 mm.</strong> El lunes 11 de regreso requiere billete aparte o taxi.'
-    +'</div>'
-
-    +'<div class="card">'
-      +'<div class="ct">🚗 ¿Uber, Bolt o Taxi oficial en París?</div>'
-      +'<div class="xs wrap">'
-        +'• <strong>CDG ↔ Hotel:</strong> <strong>Taxi oficial (tarifa fija 56 € Rive Droite)</strong> desde la fila oficial afuera. Suele convenir más que Uber/Bolt en hora pico.<br>'
-        +'• <strong>Viajes cortos en la ciudad:</strong> compara <strong>Bolt</strong> (casi siempre más barato) y <strong>Uber</strong> (~10–16 €).<br>'
-        +'• <strong>Regreso de Disneyland:</strong> <strong>RER A</strong> (incluido en Navigo). Si hay energía baja: <strong>Bolt (~45–60 €)</strong> o <strong>Uber (~50–65 €)</strong>.<br>'
-        +'• <strong>FreeNow:</strong> ideal para pedir un <strong>taxi oficial</strong> por app.'
+    +'<a href="tel:112" class="btn err full eb mb8" style="padding:13px;min-height:50px">🆘 EMERGENCIAS EUROPA: LLAMAR 112</a>'
+    +'<details class="acc gold" open>'
+      +'<summary>🎟️ Entradas oficiales y enlaces (7 sitios)</summary>'
+      +'<div class="acc-body">'+ticketsHtml+'<div class="xs muted mt8">Toca ⏳/✅ para marcar lo que ya compraste (se sincroniza con el Itinerario).</div></div>'
+    +'</details>'
+    +'<details class="acc gold">'
+      +'<summary>🚇 Pase Navigo Découverte Semaine 2027</summary>'
+      +'<div class="acc-body xs wrap">Tarifa oficial <strong>33,40 € por persona</strong> (lunes 4 al domingo 10 de enero, zonas 1–5; +5 € tarjeta física si no usan app Bonjour RATP). <strong>Lleva foto tipo carnet.</strong><br><a href="https://www.bonjour-ratp.fr/" target="_blank" rel="noopener" class="btn sm pri mt8">🎟️ Abrir Bonjour RATP</a></div>'
+    +'</details>'
+    +'<details class="acc gold">'
+      +'<summary>✈️ Vuelo de regreso: Lunes 11 · 09:00 AM</summary>'
+      +'<div class="acc-body xs wrap">Sale desde <strong>CDG</strong>. Salida obligatoria del hotel a las <strong>05:00–05:15 AM</strong> en <strong>taxi oficial (56 € tarifa fija Rive Droite)</strong>. Escanea <strong>PABLO</strong> antes de despachar las maletas.</div>'
+    +'</details>'
+    +'<details class="acc">'
+      +'<summary>🚕 Comparativa ¿Uber, Bolt o Taxi oficial en París?</summary>'
+      +'<div class="acc-body xs wrap">'
+        +'• <strong>CDG ↔ Hotel:</strong> <strong>Taxi oficial (56 € fijo Rive Droite)</strong> desde la fila oficial afuera.<br>'
+        +'• <strong>Viajes cortos:</strong> compara <strong>Bolt</strong> y <strong>Uber</strong> (10–20 €; Bolt suele ser algo más barato).<br>'
+        +'• <strong>Disneyland:</strong> <strong>RER A</strong> (Navigo) o <strong>Bolt / Uber (45–65 €)</strong>.<br>'
+        +'• <strong>Tráfico o lluvia:</strong> Taxi oficial / <strong>FreeNow</strong> (usan carril bus).'
       +'</div>'
-    +'</div>'
-
-    +'<a href="tel:112" class="btn err full eb mb8" style="padding:12px">🆘 EMERGENCIAS EUROPA: LLAMAR 112</a>'
-
-    +'<div class="card">'
-      +'<div class="ct">🛡️ Seguro de Viaje</div>'
-      +'<div class="g2">'
-        +'<div><label class="lbl">N° Póliza</label><input type="text" value="'+escapeHtml(S.ins.pol)+'" data-bind="ins.pol" placeholder="Ej: SCH-12345"></div>'
-        +'<div><label class="lbl">Teléfono 24/7</label><input type="text" value="'+escapeHtml(S.ins.tel)+'" data-bind="ins.tel" placeholder="+34 / +1 ..."></div>'
+    +'</details>'
+    +'<details class="acc">'
+      +'<summary>🛡️ Seguro de Viaje</summary>'
+      +'<div class="acc-body">'
+        +'<div class="g2">'
+          +'<div><label class="lbl">N° Póliza</label><input type="text" value="'+esc(S.ins.pol)+'" data-bind="ins.pol" placeholder="Ej: SCH-12345"></div>'
+          +'<div><label class="lbl">Teléfono 24/7</label><input type="text" value="'+esc(S.ins.tel)+'" data-bind="ins.tel" placeholder="+34 / +1 ..."></div>'
+        +'</div>'
+        +'<div class="mt8"><label class="lbl">Sangre / Alergias (ES / FR)</label><textarea data-bind="ins.med">'+esc(S.ins.med)+'</textarea></div>'
       +'</div>'
-      +'<div class="mt8"><label class="lbl">Sangre / Alergias (ES / FR)</label><textarea data-bind="ins.med">'+escapeHtml(S.ins.med)+'</textarea></div>'
-    +'</div>'
-
-    +'<div class="card">'
-      +'<div class="ct">✈️ Vuelos y Peso de Maletas</div>'
-      +'<label class="lbl">Horarios / Escala</label><input type="text" value="'+escapeHtml(S.flight.info)+'" data-bind="flight.info">'
-      +'<div class="g2 mt8">'
-        +'<div><label class="lbl">Facturada Ronald (máx 23 kg)</label><input type="text" inputmode="decimal" value="'+escapeHtml(S.flight.bag23R)+'" data-bind="flight.bag23R" data-num="1"></div>'
-        +'<div><label class="lbl">Facturada Andreina (máx 23 kg)</label><input type="text" inputmode="decimal" value="'+escapeHtml(S.flight.bag23A)+'" data-bind="flight.bag23A" data-num="1"></div>'
-        +'<div><label class="lbl">Cabina Ronald (máx 10 kg)</label><input type="text" inputmode="decimal" value="'+escapeHtml(S.flight.bag10R)+'" data-bind="flight.bag10R" data-num="1"></div>'
-        +'<div><label class="lbl">Cabina Andreina (máx 10 kg)</label><input type="text" inputmode="decimal" value="'+escapeHtml(S.flight.bag10A)+'" data-bind="flight.bag10A" data-num="1"></div>'
-      +'</div>'+warnBag
-    +'</div>'
-
-    +'<div class="card">'
-      +'<div class="ct">🔐 Bóveda de Códigos de Reserva</div>'
-      +vaultHtml
-    +'</div>'
-
-    +'<div class="card gold xs wrap">'
-      +'<strong>📸 Tip viral Metro L6:</strong> Entre <strong>Passy</strong> y <strong>Bir-Hakeim</strong> (dir. Nation), párate del <strong>lado izquierdo</strong> para grabar la Torre Eiffel cruzando el Sena.<br>'
-      +'<strong>⚠️ Anti-carteristas:</strong> Mochila adelante en metro y Louvre. Ignora firmas de peticiones y vendedores de pulseras en Montmartre.'
-    +'</div>'
-
-    +'<div class="card">'
-      +'<div class="ct">💾 Respaldo y Compartir</div>'
-      +'<div class="g2">'
-        +'<button type="button" class="btn sm" data-action="export-json">⬇️ Exportar JSON</button>'
-        +'<button type="button" class="btn sm" data-action="import-json">⬆️ Importar JSON</button>'
+    +'</details>'
+    +'<details class="acc">'
+      +'<summary>🧳 Vuelos y Peso de Maletas (23kg / 10kg)</summary>'
+      +'<div class="acc-body">'
+        +'<label class="lbl">Horarios / Escala</label><input type="text" value="'+esc(S.flight.info)+'" data-bind="flight.info">'
+        +'<div class="g2 mt8">'
+          +'<div><label class="lbl">Facturada Ronald (máx 23 kg)</label><input type="text" inputmode="decimal" value="'+esc(S.flight.bag23R)+'" data-bind="flight.bag23R" data-num="1"></div>'
+          +'<div><label class="lbl">Facturada Andreina (máx 23 kg)</label><input type="text" inputmode="decimal" value="'+esc(S.flight.bag23A)+'" data-bind="flight.bag23A" data-num="1"></div>'
+          +'<div><label class="lbl">Cabina Ronald (máx 10 kg)</label><input type="text" inputmode="decimal" value="'+esc(S.flight.bag10R)+'" data-bind="flight.bag10R" data-num="1"></div>'
+          +'<div><label class="lbl">Cabina Andreina (máx 10 kg)</label><input type="text" inputmode="decimal" value="'+esc(S.flight.bag10A)+'" data-bind="flight.bag10A" data-num="1"></div>'
+        +'</div>'+warnBag
       +'</div>'
-      +'<button type="button" class="btn ok full sm mt8" data-action="wa-summary">💬 Enviar resumen por WhatsApp</button>'
-    +'</div>';
+    +'</details>'
+    +'<details class="acc">'
+      +'<summary>🔐 Bóveda de Códigos de Reserva</summary>'
+      +'<div class="acc-body">'+vaultHtml+'</div>'
+    +'</details>'
+    +'<details class="acc">'
+      +'<summary>📸 Tip viral: Metro Línea 6 (Passy y Bir-Hakeim)</summary>'
+      +'<div class="acc-body xs wrap">En el Día 2, al tomar la <strong>Línea 6</strong> del lado que va hacia <strong>Nation</strong> desde <strong>Passy</strong>, párate del <strong>lado izquierdo</strong> del vagón para grabar la Torre Eiffel cruzando el puente elevado hacia <strong>Bir-Hakeim</strong>.</div>'
+    +'</details>'
+    +'<details class="acc">'
+      +'<summary>💾 Respaldo JSON y Resumen WhatsApp</summary>'
+      +'<div class="acc-body">'
+        +'<div class="g2">'
+          +'<button type="button" class="btn sm touch" data-action="export-json">⬇️ Exportar JSON</button>'
+          +'<button type="button" class="btn sm touch" data-action="import-json">⬆️ Importar JSON</button>'
+        +'</div>'
+        +'<button type="button" class="btn ok full touch mt8" data-action="wa-summary">💬 Enviar resumen por WhatsApp</button>'
+      +'</div>'
+    +'</details>';
   tickClocks();
 }
 
@@ -896,19 +1016,19 @@ function renderItinerario(){
   const day = ITIN.find(function(x){ return x.d===curDay; }) || ITIN[0];
   const today = todayIso();
 
-  const stopsHtml = day.stops.map(function(s){
-    const opts = (s.opts && s.opts.length)
-      ? '<div class="card gold mt8" style="padding:9px;margin-bottom:0"><div class="xs eb mb6">Opciones y precios (por adulto)</div>'
-        +s.opts.map(function(o){
-          return '<div class="btw xs mt4"><span class="wrap">'+escapeHtml(o[0])+'</span><span class="s0 b">'+fRange(o[1],o[2])+'</span></div>';
-        }).join('')+'</div>' : '';
-    const steps = '<ol class="steps">'+s.steps.map(function(st){ return '<li>'+fmtStep(st)+'</li>'; }).join('')+'</ol>';
-    const ret = s.ret ? '<div class="ret-box wrap"><strong>↩️ Regreso al hotel:</strong> '+fmtStep(s.ret)+'</div>' : '';
-    return '<div class="card'+(day.iso===today?' now-stop':'')+'">'
-      +'<div class="btw"><span class="badge b-menu">🕒 '+escapeHtml(s.t)+'</span>'+drBadge(s.dr)+'</div>'
-      +'<div class="md eb mt8 wrap">'+escapeHtml(s.name)+'</div>'
-      +steps+opts+ret
-      +'<div class="mt8"><a href="'+mapsUrl(s.map)+'" target="_blank" rel="noopener noreferrer" class="btn sm pri full">📍 Llévame aquí (Google Maps)</a></div>'
+  const stopsHtml = day.stops.map(function(s, idx){
+    const resBtn = s.resKey
+      ? '<button type="button" class="res-pill'+(S.reserved[s.resKey]?' on':'')+'" data-action="toggle-res" data-rk="'+s.resKey+'">'+(S.reserved[s.resKey]?'✅ Reservado':'⏳ Pendiente')+'</button>'
+      : '';
+    const firstOpt = (s.opts && s.opts[0]) ? fRange(s.opts[0][1], s.opts[0][2]) : '';
+    const buyTag = s.buy ? '<span class="badge b-menu">🎟️ Oficial</span>' : '';
+    return '<div class="card stop-card'+(day.iso===today?' now-stop':'')+'" data-action="open-stop" data-day="'+day.d+'" data-idx="'+idx+'">'
+      +'<div class="btw" style="flex-wrap:wrap;gap:6px"><span class="badge b-menu">🕒 '+esc(s.t)+'</span><div class="row">'+drBadge(s.dr)+buyTag+resBtn+'</div></div>'
+      +'<div class="btw mt8" style="align-items:center">'
+        +'<div class="f1"><div class="md eb wrap">'+esc(s.name)+'</div>'
+        +(firstOpt ? '<div class="xs muted mt4">'+firstOpt+'</div>' : '')+'</div>'
+        +'<span class="xs eb s0" style="color:var(--paris)">Ver ›</span>'
+      +'</div>'
       +'</div>';
   }).join('');
 
@@ -917,25 +1037,62 @@ function renderItinerario(){
       +'<div class="eb sm mb6">🚇 3 claves para no perderte en el metro</div>'
       +'• <strong>Correspondance:</strong> cambiar de línea sin salir a la calle.<br>'
       +'• <strong>Sortie:</strong> salida a la calle (úsala solo al llegar).<br>'
-      +'• <strong>dir. (dirección):</strong> última estación para saber qué andén tomar.'
+      +'• <strong>«del lado que va hacia...»:</strong> última estación de la línea para saber en qué andén pararte.'
     +'</div>'
     +'<div class="btw mb6"><span class="st" style="margin:0">Selecciona el día</span>'
-      +'<button type="button" class="btn sm gold" data-action="go-today">📍 Ir a hoy</button></div>'
+      +'<button type="button" class="btn sm gold touch" data-action="go-today">📍 Ir a hoy</button></div>'
     +'<div class="pills">'+pills+'</div>'
-    +'<div class="card gold"><div class="md eb">'+escapeHtml(day.title)+'</div><div class="xs muted mt4">'+escapeHtml(day.sub)+'</div></div>'
+    +'<div class="card gold"><div class="md eb">'+esc(day.title)+'</div><div class="xs muted mt4">'+esc(day.sub)+'</div></div>'
+    +'<div class="xs muted mb6 tc">Toca cualquier actividad para abrir detalles, metro y entradas en ventana flotante</div>'
     +stopsHtml;
 }
 
+function openStopModal(dayNum, idx){
+  const day = ITIN.find(function(x){ return x.d===dayNum; });
+  if(!day || !day.stops[idx]) return;
+  const s = day.stops[idx];
+  const opts = (s.opts && s.opts.length)
+    ? '<div class="card gold mt8" style="padding:11px;margin-bottom:0"><div class="xs eb mb6">Opciones y precios (por adulto)</div>'
+      +s.opts.map(function(o){
+        return '<div class="btw xs mt4"><span class="wrap">'+esc(o[0])+'</span><span class="s0 b">'+fRange(o[1],o[2])+'</span></div>';
+      }).join('')+'</div>' : '';
+  const steps = '<ol class="steps">'+s.steps.map(function(st){ return '<li>'+fmtStep(st)+'</li>'; }).join('')+'</ol>';
+  const ret = s.ret ? '<div class="ret-box wrap"><strong>↩️ Regreso al hotel:</strong> '+fmtStep(s.ret)+'</div>' : '';
+  const buyBtn = s.buy
+    ? '<a href="'+esc(s.buy)+'" target="_blank" rel="noopener" class="btn touch gold full eb mt8">'+esc(s.buyLbl||'🎟️ Comprar entrada oficial')+'</a>'
+    : '';
+  const resBtn = s.resKey
+    ? '<button type="button" class="btn touch full mt8 '+(S.reserved[s.resKey]?'ok':'')+'" data-action="toggle-res-modal" data-rk="'+s.resKey+'" data-day="'+dayNum+'" data-idx="'+idx+'">'+(S.reserved[s.resKey]?'✅ Marcado como Reservado':'⏳ Marcar como Reservado')+'</button>'
+    : '';
+  openModal(
+    '<div class="btw" style="align-items:flex-start;gap:8px">'
+      +'<div class="f1"><div class="row mb6"><span class="badge b-menu">🕒 '+esc(s.t)+'</span>'+drBadge(s.dr)+'</div>'
+      +'<div class="md eb wrap">'+esc(s.name)+'</div></div>'
+      +'<button type="button" class="btn sm s0" data-action="close-modal">✕ Cerrar</button>'
+    +'</div>'
+    +'<div class="mt8">'+steps+opts+ret+'</div>'
+    +buyBtn
+    +resBtn
+    +'<a href="'+mapsUrl(s.map)+'" target="_blank" rel="noopener" class="btn touch pri full mt8">📍 Llévame aquí (Google Maps)</a>'
+    +'<button type="button" class="btn touch full mt8" data-action="close-modal">Cerrar</button>'
+  );
+}
+
 function getTotals(){
-  let totUsd=0, foodUsd=0, cashSpentEur=0, cardUsd=0;
+  let totUsd=0, fixedUsd=0, dayUsd=0, foodUsd=0, cashSpentEur=0, cardUsd=0;
+  const byCat = {};
+  CATS.forEach(function(c){ byCat[c] = 0; });
   S.expenses.forEach(function(e){
     const eur = e.cur==='EUR' ? e.amt : (e.amt/S.rate);
     const usd = e.cur==='USD' ? e.amt : (e.amt*S.rate);
     totUsd += usd;
+    byCat[e.cat] = (byCat[e.cat]||0) + usd;
+    if(e.id==='fixed-boletos' || e.id==='fixed-hotel' || e.cat==='Vuelos' || e.cat==='Alojamiento') fixedUsd += usd;
+    else dayUsd += usd;
     if(e.cat==='Comida') foodUsd += usd;
     if(e.pay==='efectivo') cashSpentEur += eur; else cardUsd += usd;
   });
-  return {totUsd:totUsd, foodUsd:foodUsd, cashSpentEur:cashSpentEur, cardUsd:cardUsd};
+  return {totUsd:totUsd, fixedUsd:fixedUsd, dayUsd:dayUsd, foodUsd:foodUsd, cashSpentEur:cashSpentEur, cardUsd:cardUsd, byCat:byCat};
 }
 
 function renderGastos(){
@@ -946,159 +1103,181 @@ function renderGastos(){
   const fPct = S.foodBudgetUsd>0 ? Math.min(100,(t.foodUsd/S.foodBudgetUsd)*100) : 0;
   const cashRem = S.cashInitEur - t.cashSpentEur;
 
-  const fpHtml = FOOD_PRESETS.map(function(p,i){
-    return '<button type="button" class="preset-btn" data-action="quick-food" data-type="f" data-idx="'+i+'">'
-      +'<span class="pt">'+escapeHtml(p[0])+'</span><span class="pp">'+fEur(p[1]*S.foodMult)+'</span></button>';
-  }).join('');
-  const dpHtml = DRINK_PRESETS.map(function(p,i){
-    return '<button type="button" class="preset-btn" data-action="quick-food" data-type="d" data-idx="'+i+'">'
-      +'<span class="pt">'+escapeHtml(p[0])+'</span><span class="pp">'+fEur(p[1]*S.foodMult)+'</span></button>';
-  }).join('');
-
-  const filt = S.expenses.slice().reverse().filter(function(e){
-    if(S.fCat!=='Todas' && e.cat!==S.fCat) return false;
-    if(S.fPay!=='Todos' && e.pay!==S.fPay) return false;
-    return true;
-  });
-
-  const histHtml = filt.length ? filt.map(function(e){
-    const eur = e.cur==='EUR'?e.amt:(e.amt/S.rate);
-    return '<div class="chk-item" style="align-items:center">'
-      +'<div class="f1">'
-        +'<div class="sm b wrap">'+escapeHtml(e.desc)+'</div>'
-        +'<div class="xs muted">'+escapeHtml(e.cat)+' · '+(e.pay==='efectivo'?'💵 Efectivo':'💳 Tarjeta')+' · '+escapeHtml(e.date||'')+'</div>'
-        +(e.note?'<div class="xs muted wrap">'+escapeHtml(e.note)+'</div>':'')
-      +'</div>'
-      +'<div class="tr s0">'
-        +'<div class="sm eb">'+fEur(eur)+'</div>'
-        +'<div class="xs muted">'+fUsd(eur*S.rate)+'</div>'
-        +'<div class="row nw mt4" style="justify-content:flex-end">'
-          +'<button type="button" class="btn sm" data-action="edit-exp" data-id="'+escapeHtml(e.id)+'">✏️</button>'
-          +'<button type="button" class="btn sm err" data-action="del-exp" data-id="'+escapeHtml(e.id)+'">🗑️</button>'
+  let subHtml = '';
+  if(S.gTab==='resumen'){
+    const fixedItems = S.expenses.filter(function(e){ return e.id==='fixed-boletos' || e.id==='fixed-hotel' || e.cat==='Vuelos' || e.cat==='Alojamiento'; });
+    const fixedHtml = fixedItems.map(function(e){
+      const usd = e.cur==='USD'?e.amt:(e.amt*S.rate);
+      return '<div class="chk-item" style="align-items:center">'
+        +'<div class="f1"><div class="sm b wrap">'+esc(e.desc)+'</div><div class="xs muted">'+esc(e.cat)+'</div></div>'
+        +'<div class="tr s0"><div class="sm eb">'+fUsd(usd)+'</div><div class="xs muted">'+fEur(usd/S.rate)+'</div></div>'
+        +'<button type="button" class="btn sm touch s0" data-action="edit-exp" data-id="'+esc(e.id)+'">✏️</button>'
+        +'</div>';
+    }).join('');
+    const catHtml = CATS.map(function(c){
+      const v = t.byCat[c] || 0;
+      const cp = t.totUsd>0 ? Math.min(100, Math.round((v/t.totUsd)*100)) : 0;
+      return '<div class="mt8">'
+        +'<div class="btw xs"><strong>'+esc(c)+'</strong><span>'+fUsd(v)+' <span class="muted">('+cp+'%)</span></span></div>'
+        +'<div class="bar mt4"><div class="bar-f'+(c==='Comida' && fPct>90?' err':' ok')+'" style="width:'+cp+'%"></div></div>'
+        +'</div>';
+    }).join('');
+    const fpHtml = FOOD_PRESETS.map(function(p,i){
+      return '<button type="button" class="preset-btn" data-action="quick-food" data-type="f" data-idx="'+i+'"><span class="pt">'+esc(p[0])+'</span><span class="pp">'+fEur(p[1]*S.foodMult)+'</span></button>';
+    }).join('');
+    const dpHtml = DRINK_PRESETS.map(function(p,i){
+      return '<button type="button" class="preset-btn" data-action="quick-food" data-type="d" data-idx="'+i+'"><span class="pt">'+esc(p[0])+'</span><span class="pp">'+fEur(p[1]*S.foodMult)+'</span></button>';
+    }).join('');
+    subHtml =
+      '<div class="card gold"><div class="ct"><span>🔒 Costos Fijos</span><span class="sm eb">'+fUsd(t.fixedUsd)+'</span></div>'+fixedHtml+'</div>'
+      +'<div class="card"><div class="ct">📊 Desglose por Categoría</div>'+catHtml+'</div>'
+      +'<div class="card">'
+        +'<div class="ct"><span>🥐 Presupuesto de Comida</span><span class="sm eb" style="color:'+(fRem<0?'var(--err)':'var(--ok)')+'">'+fUsd(fRem)+'</span></div>'
+        +'<div class="btw xs muted"><span>Gastado: '+fUsd(t.foodUsd)+'</span><span>Límite: '+fUsd(S.foodBudgetUsd)+'</span></div>'
+        +'<div class="bar mt4"><div class="bar-f'+(fPct>90?' err':' ok')+'" style="width:'+fPct+'%"></div></div>'
+        +'<div class="g2 mt8">'
+          +'<div><label class="lbl">Límite comida (USD)</label><input type="text" inputmode="decimal" value="'+S.foodBudgetUsd+'" data-bind="foodBudgetUsd" data-num="1"></div>'
+          +'<div><label class="lbl">Botones rápidos</label><div class="g2">'
+            +'<button type="button" class="btn sm'+(S.foodMult===1?' pri':'')+'" data-action="set-mult" data-m="1">1 pers</button>'
+            +'<button type="button" class="btn sm'+(S.foodMult===2?' pri':'')+'" data-action="set-mult" data-m="2">2 pers</button>'
+          +'</div></div>'
         +'</div>'
+        +'<div class="xs eb mt8 mb6">Comidas (1 toque)</div><div class="g2">'+fpHtml+'</div>'
+        +'<div class="xs eb mt8 mb6">Bebidas (1 toque)</div><div class="g3">'+dpHtml+'</div>'
       +'</div>'
-    +'</div>';
-  }).join('') : '<div class="xs muted tc mt8">No hay gastos registrados con este filtro.</div>';
+      +'<div class="card">'
+        +'<div class="ct">💵 Efectivo (€) vs 💳 Tarjeta</div>'
+        +'<div class="g2">'
+          +'<div class="card gold" style="padding:11px;margin:0"><div class="xs muted">Efectivo restante</div><div class="md eb">'+fEur(cashRem)+'</div><div class="xs muted">Gastado: '+fEur(t.cashSpentEur)+'</div></div>'
+          +'<div class="card" style="padding:11px;margin:0"><div class="xs muted">Gastado Tarjeta</div><div class="md eb">'+fUsd(t.cardUsd)+'</div><div class="xs muted">'+fEur(t.cardUsd/S.rate)+'</div></div>'
+        +'</div>'
+        +'<div class="g2 mt8">'
+          +'<div><label class="lbl">Efectivo inicial (€)</label><input type="text" inputmode="decimal" value="'+S.cashInitEur+'" data-bind="cashInitEur" data-num="1"></div>'
+          +'<div><label class="lbl">Método activo</label><select data-bind="payMethod"><option value="tarjeta"'+(S.payMethod==='tarjeta'?' selected':'')+'>💳 Tarjeta</option><option value="efectivo"'+(S.payMethod==='efectivo'?' selected':'')+'>💵 Efectivo</option></select></div>'
+        +'</div>'
+      +'</div>';
+  }
+  else if(S.gTab==='historial'){
+    const filt = S.expenses.slice().reverse().filter(function(e){
+      if(S.fCat!=='Todas' && e.cat!==S.fCat) return false;
+      if(S.fPay!=='Todos' && e.pay!==S.fPay) return false;
+      return true;
+    });
+    const histHtml = filt.length ? filt.map(function(e){
+      const eur = e.cur==='EUR'?e.amt:(e.amt/S.rate);
+      return '<div class="chk-item" style="align-items:center">'
+        +'<div class="f1"><div class="sm b wrap">'+esc(e.desc)+'</div>'
+        +'<div class="xs muted">'+esc(e.cat)+' · '+(e.pay==='efectivo'?'💵 Efectivo':'💳 Tarjeta')+' · '+esc(e.date||'')+'</div>'
+        +(e.note?'<div class="xs muted wrap">'+esc(e.note)+'</div>':'')+'</div>'
+        +'<div class="tr s0"><div class="sm eb">'+fEur(eur)+'</div><div class="xs muted">'+fUsd(eur*S.rate)+'</div>'
+        +'<div class="row nw mt4" style="justify-content:flex-end">'
+        +'<button type="button" class="btn sm touch" data-action="edit-exp" data-id="'+esc(e.id)+'">✏️</button>'
+        +'<button type="button" class="btn sm err touch" data-action="del-exp" data-id="'+esc(e.id)+'">🗑️</button>'
+        +'</div></div></div>';
+    }).join('') : '<div class="xs muted tc mt8">No hay gastos con este filtro.</div>';
 
-  const tfHtml = S.taxFree.map(function(tf){
-    return '<div class="chk-item">'
-      +'<button type="button" class="chk-box'+(tf.ok?' on':'')+'" data-action="toggle-tf" data-id="'+escapeHtml(tf.id)+'">'+(tf.ok?'✓':'')+'</button>'
-      +'<div class="f1"><div class="sm b'+(tf.ok?' done-t':'')+'">'+escapeHtml(tf.store)+' · '+fEur(tf.amt)+'</div>'
-      +'<div class="xs muted">Devolución ~12%: '+fEur(tf.amt*0.12)+' · '+(tf.ok?'Escaneado en PABLO':'Pendiente PABLO')+'</div></div>'
-      +'<button type="button" class="btn sm err s0" data-action="del-tf" data-id="'+escapeHtml(tf.id)+'">🗑️</button>'
-    +'</div>';
-  }).join('');
-
-  const giftHtml = S.gifts.map(function(g){
-    return '<div class="chk-item">'
-      +'<button type="button" class="chk-box'+(g.ok?' on':'')+'" data-action="toggle-gift" data-id="'+escapeHtml(g.id)+'">'+(g.ok?'✓':'')+'</button>'
-      +'<div class="f1"><div class="sm b'+(g.ok?' done-t':'')+'">'+escapeHtml(g.name)+'</div>'
-      +'<div class="xs muted">Est: '+fEur(g.amt)+'</div></div>'
-      +'<button type="button" class="btn sm gold s0" data-action="gift-to-exp" data-id="'+escapeHtml(g.id)+'">+ Gasto</button>'
-      +'<button type="button" class="btn sm err s0" data-action="del-gift" data-id="'+escapeHtml(g.id)+'">🗑️</button>'
-    +'</div>';
-  }).join('');
-
-  const sizeTables = {
-    zap:'<table class="tbl"><tr><th>EU</th><th>US M</th><th>US H</th><th>VE</th></tr><tr><td>37</td><td>6.5</td><td>5</td><td>36</td></tr><tr><td>38</td><td>7.5</td><td>6</td><td>37</td></tr><tr><td>39</td><td>8</td><td>6.5</td><td>38</td></tr><tr><td>40</td><td>9</td><td>7</td><td>39</td></tr><tr><td>41</td><td>9.5</td><td>8</td><td>40</td></tr><tr><td>42</td><td>10.5</td><td>8.5</td><td>41</td></tr><tr><td>43</td><td>11</td><td>9.5</td><td>42</td></tr><tr><td>44</td><td>12</td><td>10</td><td>43</td></tr></table>',
-    pan:'<table class="tbl"><tr><th>EU</th><th>US / VE</th><th>Jean (W)</th></tr><tr><td>36</td><td>4–6</td><td>26–27</td></tr><tr><td>38</td><td>6–8</td><td>28–29</td></tr><tr><td>40</td><td>8–10</td><td>30–31</td></tr><tr><td>42</td><td>10–12</td><td>32–33</td></tr><tr><td>44</td><td>12–14</td><td>34–35</td></tr><tr><td>46</td><td>14–16</td><td>36</td></tr></table>',
-    rop:'<table class="tbl"><tr><th>EU</th><th>Int / VE</th></tr><tr><td>34–36</td><td>XS–S</td></tr><tr><td>38–40</td><td>M</td></tr><tr><td>42–44</td><td>L</td></tr><tr><td>46–48</td><td>XL</td></tr></table>'
-  };
+    subHtml =
+      '<div class="card">'
+        +'<div class="ct"><span>🧾 Historial de Gastos</span><span class="xs muted">'+filt.length+' ítems</span></div>'
+        +'<div class="g2 mb8">'
+          +'<select data-bind="fCat"><option value="Todas">Todas categorías</option>'+CATS.map(function(c){ return '<option value="'+c+'"'+(S.fCat===c?' selected':'')+'>'+c+'</option>'; }).join('')+'</select>'
+          +'<select data-bind="fPay"><option value="Todos">Todos pagos</option><option value="tarjeta"'+(S.fPay==='tarjeta'?' selected':'')+'>💳 Tarjeta</option><option value="efectivo"'+(S.fPay==='efectivo'?' selected':'')+'>💵 Efectivo</option></select>'
+        +'</div>'+histHtml
+      +'</div>';
+  }
+  else {
+    const tfHtml = S.taxFree.map(function(tf){
+      return '<div class="chk-item">'
+        +'<button type="button" class="chk-box'+(tf.ok?' on':'')+'" data-action="toggle-tf" data-id="'+esc(tf.id)+'">'+(tf.ok?'✓':'')+'</button>'
+        +'<div class="f1"><div class="sm b'+(tf.ok?' done-t':'')+'">'+esc(tf.store)+' · '+fEur(tf.amt)+'</div>'
+        +'<div class="xs muted">Devolución ~12%: '+fEur(tf.amt*0.12)+' · '+(tf.ok?'Escaneado PABLO':'Pendiente PABLO')+'</div></div>'
+        +'<button type="button" class="btn sm err s0" data-action="del-tf" data-id="'+esc(tf.id)+'">🗑️</button>'
+      +'</div>';
+    }).join('');
+    const giftHtml = S.gifts.map(function(g){
+      return '<div class="chk-item">'
+        +'<button type="button" class="chk-box'+(g.ok?' on':'')+'" data-action="toggle-gift" data-id="'+esc(g.id)+'">'+(g.ok?'✓':'')+'</button>'
+        +'<div class="f1"><div class="sm b'+(g.ok?' done-t':'')+'">'+esc(g.name)+'</div><div class="xs muted">Est: '+fEur(g.amt)+'</div></div>'
+        +'<button type="button" class="btn sm gold s0" data-action="gift-to-exp" data-id="'+esc(g.id)+'">+ Anotar</button>'
+        +'<button type="button" class="btn sm err s0" data-action="del-gift" data-id="'+esc(g.id)+'">🗑️</button>'
+      +'</div>';
+    }).join('');
+    const sizeTables = {
+      zap:'<table class="tbl"><tr><th>EU</th><th>US M</th><th>US H</th><th>VE</th></tr><tr><td>37</td><td>6.5</td><td>5</td><td>36</td></tr><tr><td>38</td><td>7.5</td><td>6</td><td>37</td></tr><tr><td>39</td><td>8</td><td>6.5</td><td>38</td></tr><tr><td>40</td><td>9</td><td>7</td><td>39</td></tr><tr><td>41</td><td>9.5</td><td>8</td><td>40</td></tr><tr><td>42</td><td>10.5</td><td>8.5</td><td>41</td></tr><tr><td>43</td><td>11</td><td>9.5</td><td>42</td></tr><tr><td>44</td><td>12</td><td>10</td><td>43</td></tr></table>',
+      pan:'<table class="tbl"><tr><th>EU</th><th>US / VE</th><th>Jean (W)</th></tr><tr><td>36</td><td>4–6</td><td>26–27</td></tr><tr><td>38</td><td>6–8</td><td>28–29</td></tr><tr><td>40</td><td>8–10</td><td>30–31</td></tr><tr><td>42</td><td>10–12</td><td>32–33</td></tr><tr><td>44</td><td>12–14</td><td>34–35</td></tr><tr><td>46</td><td>14–16</td><td>36</td></tr></table>',
+      rop:'<table class="tbl"><tr><th>EU</th><th>Int / VE</th></tr><tr><td>34–36</td><td>XS–S</td></tr><tr><td>38–40</td><td>M</td></tr><tr><td>42–44</td><td>L</td></tr><tr><td>46–48</td><td>XL</td></tr></table>'
+    };
+    subHtml =
+      '<div class="card gold">'
+        +'<div class="ct">📊 Promedios Estimados (2 pers. · 8 días)</div>'
+        +'<table class="tbl">'
+          +'<tr><th>Rubro</th><th>Práctico</th><th>Cómodo</th><th>Especial</th></tr>'
+          +'<tr><td>Navigo 2027</td><td>67 € ($72)</td><td>77 € ($83)</td><td>77 € ($83)</td></tr>'
+          +'<tr><td>SIM / eSIM</td><td>28 € ($30)</td><td>46 € ($50)</td><td>60 € ($65)</td></tr>'
+          +'<tr><td>Entradas</td><td>270 € ($292)</td><td>355 € ($383)</td><td>600 € ($648)</td></tr>'
+          +'<tr><td>Comida (8 d)</td><td>560 € ($605)</td><td>780 € ($842)</td><td>960 € ($1,037)</td></tr>'
+          +'<tr><th>TOTAL</th><th>~925 €</th><th>~1,258 €</th><th>~1,697 €</th></tr>'
+        +'</table>'
+      +'</div>'
+      +'<div class="card">'
+        +'<div class="ct">💱 Conversor € ↔ USD</div>'
+        +'<div class="g2">'
+          +'<div><label class="lbl">Euros (€)</label><input type="text" inputmode="decimal" id="convE" value="10" data-num="1"></div>'
+          +'<div><label class="lbl">Dólares (USD)</label><input type="text" inputmode="decimal" id="convU" value="'+(10*S.rate).toFixed(2)+'" data-num="1"></div>'
+        +'</div>'
+        +'<div class="row mt8">'+[5,10,20,50,100].map(function(v){ return '<button type="button" class="btn sm f1" data-action="conv-chip" data-v="'+v+'">'+v+' €</button>'; }).join('')+'</div>'
+      +'</div>'
+      +'<div class="card">'
+        +'<div class="ct">🛍️ Tax-Free / PABLO</div>'
+        +'<div class="xs muted mb6">Mínimo 100,01 € en la misma tienda el mismo día (~12% devolución).</div>'
+        +'<div class="g2"><input type="text" id="tfStore" placeholder="Tienda"><input type="text" inputmode="decimal" id="tfAmt" placeholder="Monto €" data-num="1"></div>'
+        +'<button type="button" class="btn sm gold full mt8" data-action="add-tf">+ Guardar factura Tax-Free</button>'
+        +'<div class="mt8">'+tfHtml+'</div>'
+      +'</div>'
+      +'<div class="card">'
+        +'<div class="ct">👟 Tallas EU ↔ US / VE</div>'
+        +'<div class="g3 mb8">'
+          +'<button type="button" class="btn sm'+(curSizeTab==='zap'?' pri':'')+'" data-action="size-tab" data-s="zap">Zapatos</button>'
+          +'<button type="button" class="btn sm'+(curSizeTab==='pan'?' pri':'')+'" data-action="size-tab" data-s="pan">Pantalones</button>'
+          +'<button type="button" class="btn sm'+(curSizeTab==='rop'?' pri':'')+'" data-action="size-tab" data-s="rop">Ropa</button>'
+        +'</div>'+sizeTables[curSizeTab]
+      +'</div>'
+      +'<div class="card">'
+        +'<div class="ct">🎁 Encargos y Regalos</div>'
+        +'<div class="g2"><input type="text" id="gName" placeholder="Ej: Perfume mamá"><input type="text" inputmode="decimal" id="gAmt" placeholder="Est. €" data-num="1"></div>'
+        +'<button type="button" class="btn sm pri full mt8" data-action="add-gift">+ Añadir encargo</button>'
+        +'<div class="mt8">'+giftHtml+'</div>'
+      +'</div>';
+  }
 
   document.getElementById('tab-gastos').innerHTML =
     '<div class="card navy">'
-      +'<div class="btw"><span class="xs">Presupuesto Total</span><span class="eb lg" style="color:var(--gold)">'+fUsd(remUsd)+'</span></div>'
-      +'<div class="xs" style="opacity:.85">Gastado: '+fUsd(t.totUsd)+' de '+fUsd(S.budgetUsd)+' ('+Math.round(pct)+'%)</div>'
+      +'<div class="btw"><span class="xs">Disponible del viaje</span><span class="eb lg" style="color:'+(remUsd<0?'#FCA5A5':'var(--gold-light)')+'">'+fUsd(remUsd)+'</span></div>'
+      +'<div class="xs" style="opacity:.88">Gastado: <strong>'+fUsd(t.totUsd)+'</strong> de '+fUsd(S.budgetUsd)+' ('+Math.round(pct)+'%)</div>'
+      +'<div class="g2 mt8">'
+        +'<div class="stat-mini"><div class="xs" style="opacity:.8">Costos fijos</div><div class="sm eb">'+fUsd(t.fixedUsd)+'</div></div>'
+        +'<div class="stat-mini"><div class="xs" style="opacity:.8">Día a día</div><div class="sm eb">'+fUsd(t.dayUsd)+'</div></div>'
+      +'</div>'
       +'<div class="bar mt8"><div class="bar-f'+(pct>95?' err':'')+'" style="width:'+pct+'%"></div></div>'
       +'<div class="g2 mt12">'
-        +'<div><label class="lbl" style="color:#e2d4a5">Presupuesto (USD)</label><input type="text" inputmode="decimal" value="'+S.budgetUsd+'" data-bind="budgetUsd" data-num="1"></div>'
-        +'<div><label class="lbl" style="color:#e2d4a5">Tasa 1 € = USD</label><input type="text" inputmode="decimal" value="'+S.rate+'" data-bind="rate" data-num="1"></div>'
+        +'<div><label class="lbl" style="color:var(--gold-light)">Presupuesto (USD)</label><input type="text" inputmode="decimal" value="'+S.budgetUsd+'" data-bind="budgetUsd" data-num="1"></div>'
+        +'<div><label class="lbl" style="color:var(--gold-light)">Tasa 1 € = USD</label><input type="text" inputmode="decimal" value="'+S.rate+'" data-bind="rate" data-num="1"></div>'
       +'</div>'
+      +'<button type="button" class="btn gold full eb touch mt12" data-action="open-add-exp">+ Agregar gasto</button>'
     +'</div>'
-
-    +'<div class="card">'
-      +'<div class="ct">💵 Efectivo (€) vs 💳 Tarjeta</div>'
-      +'<div class="g2">'
-        +'<div class="card gold" style="padding:9px;margin:0"><div class="xs muted">Efectivo restante</div><div class="md eb">'+fEur(cashRem)+'</div><div class="xs muted">Gastado: '+fEur(t.cashSpentEur)+'</div></div>'
-        +'<div class="card" style="padding:9px;margin:0"><div class="xs muted">Gastado Tarjeta</div><div class="md eb">'+fUsd(t.cardUsd)+'</div><div class="xs muted">'+fEur(t.cardUsd/S.rate)+'</div></div>'
-      +'</div>'
-      +'<div class="g2 mt8">'
-        +'<div><label class="lbl">Efectivo inicial (€)</label><input type="text" inputmode="decimal" value="'+S.cashInitEur+'" data-bind="cashInitEur" data-num="1"></div>'
-        +'<div><label class="lbl">Método activo</label><select data-bind="payMethod"><option value="tarjeta"'+(S.payMethod==='tarjeta'?' selected':'')+'>💳 Tarjeta</option><option value="efectivo"'+(S.payMethod==='efectivo'?' selected':'')+'>💵 Efectivo</option></select></div>'
-      +'</div>'
-      +'<button type="button" class="btn sm full mt8" data-action="load-fixed">⚡ Cargar gastos fijos rápidos (Vuelos/Hotel/Tasa)</button>'
-    +'</div>'
-
-    +'<div class="card">'
-      +'<div class="ct"><span>🥐 Control de Comida</span><span class="sm eb" style="color:'+(fRem<0?'var(--err)':'var(--ok)')+'">'+fUsd(fRem)+'</span></div>'
-      +'<div class="btw xs muted"><span>Gastado: '+fUsd(t.foodUsd)+'</span><span>Límite: '+fUsd(S.foodBudgetUsd)+'</span></div>'
-      +'<div class="bar mt4"><div class="bar-f'+(fPct>90?' err':' ok')+'" style="width:'+fPct+'%"></div></div>'
-      +'<div class="g2 mt8">'
-        +'<div><label class="lbl">Presupuesto Comida (USD)</label><input type="text" inputmode="decimal" value="'+S.foodBudgetUsd+'" data-bind="foodBudgetUsd" data-num="1"></div>'
-        +'<div><label class="lbl">Multiplicador rápido</label><div class="g2">'
-          +'<button type="button" class="btn sm'+(S.foodMult===1?' pri':'')+'" data-action="set-mult" data-m="1">1 pers</button>'
-          +'<button type="button" class="btn sm'+(S.foodMult===2?' pri':'')+'" data-action="set-mult" data-m="2">2 pers</button>'
-        +'</div></div>'
-      +'</div>'
-      +'<div class="xs eb mt8 mb6">Comidas rápidas (1 toque)</div><div class="g2">'+fpHtml+'</div>'
-      +'<div class="xs eb mt8 mb6">Bebidas (1 toque)</div><div class="g3">'+dpHtml+'</div>'
-    +'</div>'
-
-    +'<div class="card">'
-      +'<div class="ct"><span>🧾 Historial de Gastos</span><button type="button" class="btn sm pri" data-action="open-add-exp">+ Agregar</button></div>'
-      +'<div class="g2 mb8">'
-        +'<select data-bind="fCat"><option value="Todas">Todas categorías</option>'+CATS.map(function(c){ return '<option value="'+c+'"'+(S.fCat===c?' selected':'')+'>'+c+'</option>'; }).join('')+'</select>'
-        +'<select data-bind="fPay"><option value="Todos">Todos pagos</option><option value="tarjeta"'+(S.fPay==='tarjeta'?' selected':'')+'>💳 Tarjeta</option><option value="efectivo"'+(S.fPay==='efectivo'?' selected':'')+'>💵 Efectivo</option></select>'
-      +'</div>'
-      +histHtml
-    +'</div>'
-
-    +'<div class="card">'
-      +'<div class="ct">💱 Conversor rápido € ↔ USD</div>'
-      +'<div class="g2">'
-        +'<div><label class="lbl">Euros (€)</label><input type="text" inputmode="decimal" id="convE" value="10" data-num="1"></div>'
-        +'<div><label class="lbl">Dólares (USD)</label><input type="text" inputmode="decimal" id="convU" value="'+(10*S.rate).toFixed(2)+'" data-num="1"></div>'
-      +'</div>'
-      +'<div class="row mt8">'+[5,10,20,50,100].map(function(v){ return '<button type="button" class="btn sm f1" data-action="conv-chip" data-v="'+v+'">'+v+' €</button>'; }).join('')+'</div>'
-    +'</div>'
-
-    +'<div class="card">'
-      +'<div class="ct">🛍️ Calculadora y Facturas Tax-Free</div>'
-      +'<div class="xs muted mb6">Mínimo 100,01 € en la misma tienda el mismo día (~12% devolución).</div>'
-      +'<div class="g2">'
-        +'<div><label class="lbl">Tienda</label><input type="text" id="tfStore" placeholder="Ej: Galeries Lafayette"></div>'
-        +'<div><label class="lbl">Monto (€)</label><input type="text" inputmode="decimal" id="tfAmt" placeholder="120" data-num="1"></div>'
-      +'</div>'
-      +'<button type="button" class="btn sm gold full mt8" data-action="add-tf">+ Guardar factura Tax-Free</button>'
-      +'<div class="mt8">'+tfHtml+'</div>'
-    +'</div>'
-
-    +'<div class="card">'
-      +'<div class="ct">👟 Conversor de Tallas (EU ↔ US/VE)</div>'
-      +'<div class="g3 mb8">'
-        +'<button type="button" class="btn sm'+(curSizeTab==='zap'?' pri':'')+'" data-action="size-tab" data-s="zap">Zapatos</button>'
-        +'<button type="button" class="btn sm'+(curSizeTab==='pan'?' pri':'')+'" data-action="size-tab" data-s="pan">Pantalones</button>'
-        +'<button type="button" class="btn sm'+(curSizeTab==='rop'?' pri':'')+'" data-action="size-tab" data-s="rop">Ropa</button>'
-      +'</div>'+sizeTables[curSizeTab]
-    +'</div>'
-
-    +'<div class="card">'
-      +'<div class="ct">🎁 Encargos y Regalos</div>'
-      +'<div class="g2">'
-        +'<input type="text" id="gName" placeholder="Ej: Perfume mamá">'
-        +'<input type="text" inputmode="decimal" id="gAmt" placeholder="Est. €" data-num="1">'
-      +'</div>'
-      +'<button type="button" class="btn sm pri full mt8" data-action="add-gift">+ Añadir encargo</button>'
-      +'<div class="mt8">'+giftHtml+'</div>'
-    +'</div>';
+    +'<div class="seg" role="tablist">'
+      +'<button type="button" class="'+(S.gTab==='resumen'?'active':'')+'" data-action="g-tab" data-gt="resumen">Resumen</button>'
+      +'<button type="button" class="'+(S.gTab==='historial'?'active':'')+'" data-action="g-tab" data-gt="historial">Historial</button>'
+      +'<button type="button" class="'+(S.gTab==='herramientas'?'active':'')+'" data-action="g-tab" data-gt="herramientas">Herramientas</button>'
+    +'</div>'+subHtml;
 }
 
 function renderChecklist(){
   const secs = [
-    ['entradas','🎟️ 1. Entradas y Reservas'],
-    ['antes','✈️ 2. Antes de salir de Venezuela'],
-    ['maleta','🧥 3. Maleta de invierno'],
-    ['fotos','📸 4. Fotos y videos imperdibles']
+    ['docs','📄 1. Documentos / Vuelo'],
+    ['maleta','🧥 2. Maleta / Frío'],
+    ['apps','📱 3. Apps / Tecnología'],
+    ['fotos','📸 4. Fotos / Videos imperdibles']
   ];
   document.getElementById('tab-checklist').innerHTML = secs.map(function(sc){
     const k = sc[0], list = S.checks[k] || [];
@@ -1106,98 +1285,88 @@ function renderChecklist(){
     const pct = list.length ? Math.round((done/list.length)*100) : 0;
     const items = list.map(function(it){
       return '<div class="chk-item">'
-        +'<button type="button" class="chk-box'+(it.ok?' on':'')+'" data-action="toggle-chk" data-sec="'+k+'" data-id="'+escapeHtml(it.id)+'">'+(it.ok?'✓':'')+'</button>'
-        +'<div class="f1">'
-          +'<div class="sm'+(it.ok?' done-t':'')+' wrap">'+escapeHtml(it.t)+'</div>'
-          +(it.u?'<a href="'+escapeHtml(it.u)+'" target="_blank" rel="noopener noreferrer" class="xs b" style="color:var(--info)">🔗 Web oficial</a>':'')
-        +'</div>'
-      +'</div>';
+        +'<button type="button" class="chk-box'+(it.ok?' on':'')+'" data-action="toggle-chk" data-sec="'+k+'" data-id="'+esc(it.id)+'">'+(it.ok?'✓':'')+'</button>'
+        +'<div class="f1"><div class="sm'+(it.ok?' done-t':'')+' wrap">'+esc(it.t)+'</div></div></div>';
     }).join('');
     return '<div class="card">'
       +'<div class="ct"><span>'+sc[1]+'</span><span class="xs muted">'+done+'/'+list.length+'</span></div>'
-      +'<div class="bar mb8"><div class="bar-f ok" style="width:'+pct+'%"></div></div>'
-      +items
-      +'<div class="row nw mt8">'
-        +'<input type="text" id="addChk_'+k+'" placeholder="Añadir ítem...">'
-        +'<button type="button" class="btn sm pri s0" data-action="add-chk" data-sec="'+k+'">+</button>'
-      +'</div>'
-    +'</div>';
+      +'<div class="bar mb8"><div class="bar-f ok" style="width:'+pct+'%"></div></div>'+items
+      +'<div class="row nw mt8"><input type="text" id="addChk_'+k+'" placeholder="Añadir ítem..."><button type="button" class="btn touch pri s0" data-action="add-chk" data-sec="'+k+'">+</button></div></div>';
   }).join('');
 }
 
 function renderComida(){
-  const cats = [
-    ['Todas','Todas'],['hotel','Cerca del hotel'],['casera','Casera francesa'],
-    ['rapido','Rápido/Barato'],['ve','Venezolana'],['otros','Italiana/Súper'],['postre','Desayunos/Postres']
-  ];
+  const cats = [['Todas','Todas'],['hotel','Cerca del hotel'],['casera','Casera francesa'],['rapido','Rápido/Barato'],['ve','Venezolana'],['otros','Italiana/Súper'],['postre','Desayunos/Postres']];
   const pills = cats.map(function(c){
     return '<button type="button" class="pill'+(curFoodCat===c[0]?' active':'')+'" data-action="food-cat" data-c="'+c[0]+'">'+c[1]+'</button>';
   }).join('');
-  const list = FOOD.filter(function(f){ return curFoodCat==='Todas' || f.c===curFoodCat; });
+  const q = curFoodQ.trim().toLowerCase();
+  const list = FOOD.filter(function(f){
+    if(curFoodCat!=='Todas' && f.c!==curFoodCat) return false;
+    if(q && (f.n+' '+f.d+' '+f.c).toLowerCase().indexOf(q)<0) return false;
+    return true;
+  });
 
   document.getElementById('tab-comida').innerHTML =
-    '<div class="card gold">'
-      +'<div class="ct">💧 Regla de oro de las bebidas en París</div>'
+    '<div class="search-box"><span class="si">🔍</span><input type="text" id="foodSearch" value="'+esc(curFoodQ)+'" placeholder="Buscar comida o lugar (ej: pollo, sopa, venezolano...)"></div>'
+    +'<div class="card gold">'
+      +'<div class="ct">💧 Regla de oro de las bebidas</div>'
       +'<div class="xs wrap">En restaurantes la bebida se paga aparte (4–6 €). Pide agua de la casa <strong>GRATIS</strong>: <em>«Une carafe d\'eau, s\'il vous plaît»</em>.</div>'
-      +'<button type="button" class="btn sm pri mt8" data-action="speak" data-txt="Une carafe d\'eau, s\'il vous plaît" data-rate="1">🔊 Escuchar en francés</button>'
+      +'<button type="button" class="btn touch pri mt8" data-action="speak" data-txt="Une carafe d\'eau, s\'il vous plaît" data-rate="0.95">🔊 Escuchar en francés</button>'
     +'</div>'
     +'<div class="pills">'+pills+'</div>'
-    +list.map(function(f){
+    +(list.length ? list.map(function(f){
       const mid = Math.round(((f.p[0]+f.p[1])/2)*100)/100;
       return '<div class="card">'
-        +'<div class="btw"><span class="md eb wrap">'+escapeHtml(f.n)+'</span>'+drBadge(f.dr)+'</div>'
-        +'<div class="xs mt4 wrap"><strong>Qué contiene:</strong> '+escapeHtml(f.d)+'</div>'
+        +'<div class="btw"><span class="md eb wrap">'+esc(f.n)+'</span>'+drBadge(f.dr)+'</div>'
+        +'<div class="xs mt4 wrap"><strong>Qué contiene:</strong> '+esc(f.d)+'</div>'
         +'<div class="sm b mt8">'+fRange(f.p[0],f.p[1])+'</div>'
         +'<div class="row mt8">'
-          +(f.m?'<a href="'+mapsUrl(f.m)+'" target="_blank" rel="noopener noreferrer" class="btn sm f1">📍 Llévame</a>':'')
-          +'<button type="button" class="btn sm gold f1" data-action="food-to-exp" data-n="'+escapeHtml(f.n)+'" data-p="'+mid+'">+ Anotar gasto ('+fEur(mid)+')</button>'
-        +'</div>'
-      +'</div>';
-    }).join('');
+          +(f.m?'<a href="'+mapsUrl(f.m)+'" target="_blank" rel="noopener" class="btn touch f1">📍 Llévame</a>':'')
+          +'<button type="button" class="btn touch gold f1" data-action="food-to-exp" data-n="'+esc(f.n)+'" data-p="'+mid+'">+ Anotar gasto ('+fEur(mid)+')</button>'
+        +'</div></div>';
+    }).join('') : '<div class="card tc xs muted">No se encontraron resultados para «'+esc(curFoodQ)+'».</div>');
 }
 
 function renderFrases(){
   const cats = ['Todas','Básicas','Hotel/Taxi','Restaurantes','Compras/Tax-Free','Metro/Calle','Emergencias'];
   const pills = cats.map(function(c){
-    return '<button type="button" class="pill'+(curPhraseCat===c?' active':'')+'" data-action="phrase-cat" data-c="'+c+'">'+c+'</button>';
+    return '<button type="button" class="pill'+(curPhraseCat===c[0]?' active':'')+'" data-action="phrase-cat" data-c="'+c[0]+'">'+c+'</button>';
   }).join('');
-  const list = PHRASES.filter(function(p){ return curPhraseCat==='Todas' || p.c===curPhraseCat; });
+  const q = curPhraseQ.trim().toLowerCase();
+  const list = PHRASES.filter(function(p){
+    if(curPhraseCat!=='Todas' && p.c!==curPhraseCat) return false;
+    if(q && (p.es+' '+p.fr+' '+p.c).toLowerCase().indexOf(q)<0) return false;
+    return true;
+  });
 
   document.getElementById('tab-frases').innerHTML =
-    '<div class="pills">'+pills+'</div>'
-    +list.map(function(p){
+    '<div class="search-box"><span class="si">🔍</span><input type="text" id="phraseSearch" value="'+esc(curPhraseQ)+'" placeholder="Buscar frase (ej: maleta, taxi, agua, cuenta...)"></div>'
+    +'<div class="card gold xs wrap"><strong>📶 Audio sin internet:</strong> Antes de salir de Venezuela, descarga el paquete de voz <strong>Francés (Francia)</strong> en los ajustes de tu Android o iPhone (Texto a voz / Voz) para escuchar estas frases aunque no tengas señal.</div>'
+    +'<div class="pills">'+pills+'</div>'
+    +(list.length ? list.map(function(p){
       const realIdx = PHRASES.indexOf(p);
-      return '<div class="card">'
-        +'<div class="btw" style="align-items:flex-start">'
-          +'<div class="f1" data-action="open-phrase" data-idx="'+realIdx+'" style="cursor:pointer">'
-            +'<div class="xs muted">'+escapeHtml(p.es)+'</div>'
-            +'<div class="fr-card mt4">'+escapeHtml(p.fr)+'</div>'
-            +'<div class="xs muted mt4">Pronunciación: '+escapeHtml(p.pr)+'</div>'
-          +'</div>'
-          +'<button type="button" class="btn sm pri s0" data-action="speak" data-txt="'+escapeHtml(p.fr)+'" data-rate="1">🔊</button>'
-        +'</div>'
-      +'</div>';
-    }).join('');
+      return '<div class="card"><div class="btw" style="align-items:flex-start">'
+        +'<div class="f1" data-action="open-phrase" data-idx="'+realIdx+'" style="cursor:pointer">'
+        +'<div class="xs muted">'+esc(p.es)+'</div>'
+        +'<div class="fr-card mt4">'+esc(p.fr)+'</div>'
+        +'<div class="xs muted mt4">Pronunciación: '+esc(p.pr)+'</div></div>'
+        +'<button type="button" class="btn touch pri s0" data-action="speak" data-txt="'+esc(p.fr)+'" data-rate="0.95">🔊</button>'
+      +'</div></div>';
+    }).join('') : '<div class="card tc xs muted">No se encontraron frases para «'+esc(curPhraseQ)+'».</div>');
 }
 
-function renderAll(){
-  renderInicio();
-  renderItinerario();
-  renderGastos();
-  renderChecklist();
-  renderComida();
-  renderFrases();
-}
+function renderAll(){ renderInicio(); renderItinerario(); renderGastos(); renderChecklist(); renderComida(); renderFrases(); }
 
 function openExpModal(exp){
   const isEdit = !!exp;
   const e = exp || {id:'',desc:'',amt:'',cur:'EUR',cat:'Comida',pay:S.payMethod,date:todayIso(),note:''};
   openModal(
     '<div class="ct"><span>'+(isEdit?'✏️ Editar gasto':'➕ Nuevo gasto')+'</span><button type="button" class="btn sm" data-action="close-modal">✕</button></div>'
-    +'<input type="hidden" id="mId" value="'+escapeHtml(e.id)+'">'
-    +'<label class="lbl">Concepto</label><input type="text" id="mDesc" value="'+escapeHtml(e.desc)+'" placeholder="Ej: Almuerzo">'
+    +'<input type="hidden" id="mId" value="'+esc(e.id)+'">'
+    +'<label class="lbl">Concepto</label><input type="text" id="mDesc" value="'+esc(e.desc)+'" placeholder="Ej: Almuerzo">'
     +'<div class="g2 mt8">'
-      +'<div><label class="lbl">Monto</label><input type="text" inputmode="decimal" id="mAmt" value="'+escapeHtml(e.amt)+'" placeholder="0.00" data-num="1"></div>'
+      +'<div><label class="lbl">Monto</label><input type="text" inputmode="decimal" id="mAmt" value="'+esc(e.amt)+'" placeholder="0.00" data-num="1"></div>'
       +'<div><label class="lbl">Moneda</label><select id="mCur"><option value="EUR"'+(e.cur==='EUR'?' selected':'')+'>EUR (€)</option><option value="USD"'+(e.cur==='USD'?' selected':'')+'>USD ($)</option></select></div>'
     +'</div>'
     +'<div class="xs muted mt4" id="mConv"></div>'
@@ -1205,46 +1374,38 @@ function openExpModal(exp){
       +'<div><label class="lbl">Categoría</label><select id="mCat">'+CATS.map(function(c){ return '<option value="'+c+'"'+(e.cat===c?' selected':'')+'>'+c+'</option>'; }).join('')+'</select></div>'
       +'<div><label class="lbl">Pago</label><select id="mPay"><option value="tarjeta"'+(e.pay==='tarjeta'?' selected':'')+'>💳 Tarjeta</option><option value="efectivo"'+(e.pay==='efectivo'?' selected':'')+'>💵 Efectivo</option></select></div>'
     +'</div>'
-    +'<div class="mt8"><label class="lbl">Fecha</label><input type="date" id="mDate" value="'+escapeHtml(e.date)+'"></div>'
-    +'<div class="mt8"><label class="lbl">Nota (opcional)</label><input type="text" id="mNote" value="'+escapeHtml(e.note)+'"></div>'
-    +'<div class="g2 mt12">'
-      +'<button type="button" class="btn" data-action="close-modal">Cancelar</button>'
-      +'<button type="button" class="btn pri" data-action="save-exp">Guardar</button>'
-    +'</div>'
+    +'<div class="mt8"><label class="lbl">Fecha</label><input type="date" id="mDate" value="'+esc(e.date)+'"></div>'
+    +'<div class="mt8"><label class="lbl">Nota (opcional)</label><input type="text" id="mNote" value="'+esc(e.note)+'"></div>'
+    +'<div class="g2 mt12"><button type="button" class="btn touch" data-action="close-modal">Cancelar</button><button type="button" class="btn touch pri" data-action="save-exp">Guardar</button></div>'
   );
   updateModalConv();
 }
-
 function updateModalConv(){
-  const a = document.getElementById('mAmt');
-  const c = document.getElementById('mCur');
-  const out = document.getElementById('mConv');
+  const a = document.getElementById('mAmt'), c = document.getElementById('mCur'), out = document.getElementById('mConv');
   if(!a||!c||!out) return;
   const v = num(a.value);
   out.textContent = c.value==='EUR' ? ('≈ $'+(v*S.rate).toFixed(2)+' USD') : ('≈ '+(v/S.rate).toFixed(2)+' € EUR');
 }
-
 function openPhraseModal(es, fr, pr){
   const gt = 'https://translate.google.com/?sl=fr&tl=es&text='+encodeURIComponent(fr);
   openModal(
-    '<div class="btw"><span class="xs muted">'+escapeHtml(es)+'</span><button type="button" class="btn sm" data-action="close-modal">✕</button></div>'
-    +'<div class="fr-huge">'+escapeHtml(fr)+'</div>'
-    +(pr?'<div class="xs muted tc mb8">'+escapeHtml(pr)+'</div>':'')
+    '<div class="btw"><span class="xs muted">'+esc(es)+'</span><button type="button" class="btn sm" data-action="close-modal">✕ Cerrar</button></div>'
+    +'<div class="fr-huge">'+esc(fr)+'</div>'
+    +(pr?'<div class="xs muted tc mb8">'+esc(pr)+'</div>':'')
     +'<div class="g2 mt12">'
-      +'<button type="button" class="btn pri" data-action="speak" data-txt="'+escapeHtml(fr)+'" data-rate="1">🔊 Normal</button>'
-      +'<button type="button" class="btn gold" data-action="speak" data-txt="'+escapeHtml(fr)+'" data-rate="0.7">🐢 Despacio</button>'
+      +'<button type="button" class="btn touch pri" data-action="speak" data-txt="'+esc(fr)+'" data-rate="0.95">🔊 Escuchar</button>'
+      +'<button type="button" class="btn touch gold" data-action="speak" data-txt="'+esc(fr)+'" data-rate="0.65">🐢 Despacio</button>'
     +'</div>'
-    +'<div id="audioStatus" class="xs tc muted mt8" style="min-height:16px"></div>'
-    +'<a href="'+gt+'" target="_blank" rel="noopener noreferrer" class="btn sm full mt8">🌐 Abrir en Google Translate</a>'
+    +'<div id="audioStatus" class="xs tc muted mt8" style="min-height:18px"></div>'
+    +'<a href="'+gt+'" target="_blank" rel="noopener" class="btn sm full mt8">🌐 Escuchar en Google Translate</a>'
   );
-  playFr(fr, 1);
+  playFr(fr, 0.95);
 }
 
 document.addEventListener('click', function(ev){
   const el = ev.target.closest('[data-action]');
   if(!el) return;
   const act = el.getAttribute('data-action');
-
   if(act==='tab'){
     curTab = el.getAttribute('data-tab');
     document.querySelectorAll('.tab').forEach(function(t){ t.classList.remove('active'); });
@@ -1253,43 +1414,50 @@ document.addEventListener('click', function(ev){
     el.classList.add('active');
     window.scrollTo(0,0);
   }
-  else if(act==='toggle-theme'){
-    S.dark = !S.dark; save(); applyTheme();
-  }
-  else if(act==='copy'){
-    copyTxt(el.getAttribute('data-txt'), el.getAttribute('data-msg'));
-  }
+  else if(act==='toggle-theme'){ S.dark = !S.dark; save(); applyTheme(); }
+  else if(act==='copy'){ copyTxt(el.getAttribute('data-txt'), el.getAttribute('data-msg')); }
   else if(act==='copy-vault'){
     const it = S.vault[Number(el.getAttribute('data-idx'))];
     if(it && it.v) copyTxt(it.v, it.k+' copiado'); else showToast('Campo vacío');
   }
-  else if(act==='taxi-modal'){
-    openPhraseModal('Muestra esto al taxista', HOTEL_FR, 'Hotel Le 10 BIS · 10 bis Rue du Débarcadère, 75017 Paris');
+  else if(act==='taxi-modal'){ openPhraseModal('Muestra esto al taxista', HOTEL_FR, 'Hotel Le 10 BIS · '+HOTEL_ADDR); }
+  else if(act==='sel-day'){ curDay = Number(el.getAttribute('data-day')); renderItinerario(); }
+  else if(act==='open-stop'){ openStopModal(Number(el.getAttribute('data-day')), Number(el.getAttribute('data-idx'))); }
+  else if(act==='toggle-res'){
+    ev.stopPropagation();
+    const rk = el.getAttribute('data-rk');
+    S.reserved[rk] = !S.reserved[rk];
+    save(); renderItinerario(); renderInicio();
+    showToast(S.reserved[rk] ? 'Marcado como Reservado' : 'Marcado como Pendiente');
   }
-  else if(act==='sel-day'){
-    curDay = Number(el.getAttribute('data-day')); renderItinerario();
+  else if(act==='toggle-res-home'){
+    const rk = el.getAttribute('data-rk');
+    S.reserved[rk] = !S.reserved[rk];
+    save(); renderInicio(); renderItinerario();
+    showToast(S.reserved[rk] ? 'Marcado como Reservado' : 'Marcado como Pendiente');
+  }
+  else if(act==='toggle-res-modal'){
+    const rk = el.getAttribute('data-rk');
+    S.reserved[rk] = !S.reserved[rk];
+    save(); renderItinerario(); renderInicio();
+    openStopModal(Number(el.getAttribute('data-day')), Number(el.getAttribute('data-idx')));
+    showToast(S.reserved[rk] ? 'Marcado como Reservado' : 'Marcado como Pendiente');
   }
   else if(act==='go-today'){
-    const iso = todayIso();
-    const f = ITIN.find(function(x){ return x.iso===iso; });
-    curDay = f ? f.d : 1;
-    renderItinerario();
+    const iso = todayIso(), f = ITIN.find(function(x){ return x.iso===iso; });
+    curDay = f ? f.d : 1; renderItinerario();
     showToast(f ? 'Mostrando hoy ('+f.dt+')' : 'Aún no inicia el viaje (Día 1)');
   }
-  else if(act==='set-mult'){
-    S.foodMult = Number(el.getAttribute('data-m')); save(); renderGastos();
-  }
+  else if(act==='g-tab'){ S.gTab = el.getAttribute('data-gt'); save(); renderGastos(); }
+  else if(act==='set-mult'){ S.foodMult = Number(el.getAttribute('data-m')); save(); renderGastos(); }
   else if(act==='quick-food'){
-    const type = el.getAttribute('data-type');
-    const p = (type==='f'?FOOD_PRESETS:DRINK_PRESETS)[Number(el.getAttribute('data-idx'))];
+    const p = (el.getAttribute('data-type')==='f'?FOOD_PRESETS:DRINK_PRESETS)[Number(el.getAttribute('data-idx'))];
     const amt = Math.round(p[1]*S.foodMult*100)/100;
     const item = {id:uid('e'),desc:p[0]+(S.foodMult===2?' (×2)':''),amt:amt,cur:'EUR',cat:'Comida',pay:S.payMethod,date:todayIso(),note:''};
     S.expenses.push(item); save(); renderGastos();
     showToast('Anotado: '+item.desc, function(){ S.expenses = S.expenses.filter(function(x){ return x.id!==item.id; }); save(); renderGastos(); });
   }
-  else if(act==='open-add-exp'){
-    openExpModal(null);
-  }
+  else if(act==='open-add-exp'){ openExpModal(null); }
   else if(act==='edit-exp'){
     const e = S.expenses.find(function(x){ return x.id===el.getAttribute('data-id'); });
     if(e) openExpModal(e);
@@ -1299,79 +1467,39 @@ document.addEventListener('click', function(ev){
     const desc = document.getElementById('mDesc').value.trim();
     const amt = num(document.getElementById('mAmt').value);
     if(!desc || amt<0){ showToast('Completa concepto y monto válido'); return; }
-    const obj = {
-      id: id || uid('e'), desc:desc, amt:amt,
-      cur:document.getElementById('mCur').value,
-      cat:document.getElementById('mCat').value,
-      pay:document.getElementById('mPay').value,
-      date:document.getElementById('mDate').value || todayIso(),
-      note:document.getElementById('mNote').value.trim()
-    };
+    const obj = {id:id||uid('e'),desc:desc,amt:amt,cur:document.getElementById('mCur').value,cat:document.getElementById('mCat').value,pay:document.getElementById('mPay').value,date:document.getElementById('mDate').value||todayIso(),note:document.getElementById('mNote').value.trim()};
     const snap = JSON.stringify(S.expenses);
-    if(id){
-      const idx = S.expenses.findIndex(function(x){ return x.id===id; });
-      if(idx>=0) S.expenses[idx] = obj;
-    }else{
-      S.expenses.push(obj);
-    }
+    if(id){ const idx = S.expenses.findIndex(function(x){ return x.id===id; }); if(idx>=0) S.expenses[idx]=obj; }
+    else S.expenses.push(obj);
     save(); closeModal(); renderGastos();
     showToast(id?'Gasto actualizado':'Gasto agregado', function(){ try{ S.expenses=JSON.parse(snap); save(); renderGastos(); }catch(e){} });
   }
   else if(act==='del-exp'){
-    const id = el.getAttribute('data-id');
-    const snap = JSON.stringify(S.expenses);
+    const id = el.getAttribute('data-id'), snap = JSON.stringify(S.expenses);
     S.expenses = S.expenses.filter(function(x){ return x.id!==id; });
     save(); renderGastos();
     showToast('Gasto eliminado', function(){ try{ S.expenses=JSON.parse(snap); save(); renderGastos(); }catch(e){} });
   }
-  else if(act==='load-fixed'){
-    const snap = JSON.stringify(S.expenses);
-    S.expenses.push(
-      {id:uid('e'),desc:'Vuelos ida/vuelta (2 pers)',amt:2400,cur:'USD',cat:'Vuelos',pay:'tarjeta',date:todayIso(),note:'Editable'},
-      {id:uid('e'),desc:'Hotel Le 10 BIS (7 noches)',amt:2100,cur:'USD',cat:'Alojamiento',pay:'tarjeta',date:todayIso(),note:'Editable'},
-      {id:uid('e'),desc:'Tasa turística París',amt:75,cur:'EUR',cat:'Alojamiento',pay:'tarjeta',date:todayIso(),note:'Editable'}
-    );
-    save(); renderGastos();
-    showToast('Gastos fijos cargados', function(){ try{ S.expenses=JSON.parse(snap); save(); renderGastos(); }catch(e){} });
-  }
   else if(act==='conv-chip'){
-    const v = num(el.getAttribute('data-v'));
-    const ce = document.getElementById('convE'), cu = document.getElementById('convU');
+    const v = num(el.getAttribute('data-v')), ce = document.getElementById('convE'), cu = document.getElementById('convU');
     if(ce && cu){ ce.value = v; cu.value = (v*S.rate).toFixed(2); }
   }
   else if(act==='add-tf'){
-    const st = document.getElementById('tfStore').value.trim();
-    const am = num(document.getElementById('tfAmt').value);
+    const st = document.getElementById('tfStore').value.trim(), am = num(document.getElementById('tfAmt').value);
     if(!st || am<=0){ showToast('Ingresa tienda y monto'); return; }
     S.taxFree.push({id:uid('tf'),store:st,amt:am,ok:false});
-    save(); renderGastos(); showToast(am<100.01?'Guardada (ojo: mínimo 100,01 €)':'Factura guardada');
+    save(); renderGastos(); showToast(am<100.01?'Guardada (mínimo 100,01 €)':'Factura guardada');
   }
-  else if(act==='toggle-tf'){
-    const f = S.taxFree.find(function(x){ return x.id===el.getAttribute('data-id'); });
-    if(f){ f.ok=!f.ok; save(); renderGastos(); }
-  }
-  else if(act==='del-tf'){
-    S.taxFree = S.taxFree.filter(function(x){ return x.id!==el.getAttribute('data-id'); });
-    save(); renderGastos();
-  }
-  else if(act==='size-tab'){
-    curSizeTab = el.getAttribute('data-s'); renderGastos();
-  }
+  else if(act==='toggle-tf'){ const f = S.taxFree.find(function(x){ return x.id===el.getAttribute('data-id'); }); if(f){ f.ok=!f.ok; save(); renderGastos(); } }
+  else if(act==='del-tf'){ S.taxFree = S.taxFree.filter(function(x){ return x.id!==el.getAttribute('data-id'); }); save(); renderGastos(); }
+  else if(act==='size-tab'){ curSizeTab = el.getAttribute('data-s'); renderGastos(); }
   else if(act==='add-gift'){
-    const n = document.getElementById('gName').value.trim();
-    const a = num(document.getElementById('gAmt').value);
+    const n = document.getElementById('gName').value.trim(), a = num(document.getElementById('gAmt').value);
     if(!n){ showToast('Escribe el encargo'); return; }
-    S.gifts.push({id:uid('g'),name:n,amt:a,ok:false});
-    save(); renderGastos();
+    S.gifts.push({id:uid('g'),name:n,amt:a,ok:false}); save(); renderGastos();
   }
-  else if(act==='toggle-gift'){
-    const g = S.gifts.find(function(x){ return x.id===el.getAttribute('data-id'); });
-    if(g){ g.ok=!g.ok; save(); renderGastos(); }
-  }
-  else if(act==='del-gift'){
-    S.gifts = S.gifts.filter(function(x){ return x.id!==el.getAttribute('data-id'); });
-    save(); renderGastos();
-  }
+  else if(act==='toggle-gift'){ const g = S.gifts.find(function(x){ return x.id===el.getAttribute('data-id'); }); if(g){ g.ok=!g.ok; save(); renderGastos(); } }
+  else if(act==='del-gift'){ S.gifts = S.gifts.filter(function(x){ return x.id!==el.getAttribute('data-id'); }); save(); renderGastos(); }
   else if(act==='gift-to-exp'){
     const g = S.gifts.find(function(x){ return x.id===el.getAttribute('data-id'); });
     if(!g) return;
@@ -1379,68 +1507,40 @@ document.addEventListener('click', function(ev){
     g.ok = true; save(); renderGastos(); showToast('Anotado en Compras');
   }
   else if(act==='toggle-chk'){
-    const sec = el.getAttribute('data-sec'), id = el.getAttribute('data-id');
-    const it = (S.checks[sec]||[]).find(function(x){ return x.id===id; });
+    const it = (S.checks[el.getAttribute('data-sec')]||[]).find(function(x){ return x.id===el.getAttribute('data-id'); });
     if(it){ it.ok=!it.ok; save(); renderChecklist(); }
   }
   else if(act==='add-chk'){
-    const sec = el.getAttribute('data-sec');
-    const inp = document.getElementById('addChk_'+sec);
-    const v = inp ? inp.value.trim() : '';
+    const sec = el.getAttribute('data-sec'), inp = document.getElementById('addChk_'+sec), v = inp ? inp.value.trim() : '';
     if(!v) return;
-    S.checks[sec].push({id:uid('c'),t:v,ok:false});
-    save(); renderChecklist();
+    S.checks[sec].push({id:uid('c'),t:v,ok:false}); save(); renderChecklist();
   }
-  else if(act==='food-cat'){
-    curFoodCat = el.getAttribute('data-c'); renderComida();
-  }
+  else if(act==='food-cat'){ curFoodCat = el.getAttribute('data-c'); renderComida(); }
   else if(act==='food-to-exp'){
     const n = el.getAttribute('data-n'), p = num(el.getAttribute('data-p'));
     const item = {id:uid('e'),desc:n,amt:p,cur:'EUR',cat:'Comida',pay:S.payMethod,date:todayIso(),note:''};
     S.expenses.push(item); save(); renderGastos();
     showToast('Anotado: '+n, function(){ S.expenses=S.expenses.filter(function(x){ return x.id!==item.id; }); save(); renderGastos(); });
   }
-  else if(act==='phrase-cat'){
-    curPhraseCat = el.getAttribute('data-c'); renderFrases();
-  }
-  else if(act==='open-phrase'){
-    const p = PHRASES[Number(el.getAttribute('data-idx'))];
-    if(p) openPhraseModal(p.es, p.fr, p.pr);
-  }
-  else if(act==='speak'){
-    playFr(el.getAttribute('data-txt'), num(el.getAttribute('data-rate'))||1);
-  }
-  else if(act==='close-modal'){
-    closeModal();
-  }
-  else if(act==='close-modal-bg'){
-    if(ev.target.id==='modalBg') closeModal();
-  }
-  else if(act==='undo'){
-    if(lastUndo){ lastUndo(); lastUndo=null; document.getElementById('toast').classList.remove('show'); }
-  }
+  else if(act==='phrase-cat'){ curPhraseCat = el.getAttribute('data-c'); renderFrases(); }
+  else if(act==='open-phrase'){ const p = PHRASES[Number(el.getAttribute('data-idx'))]; if(p) openPhraseModal(p.es, p.fr, p.pr); }
+  else if(act==='speak'){ playFr(el.getAttribute('data-txt'), num(el.getAttribute('data-rate'))||0.95); }
+  else if(act==='close-modal'){ closeModal(); }
+  else if(act==='close-modal-bg'){ if(ev.target.id==='modalBg') closeModal(); }
+  else if(act==='undo'){ if(lastUndo){ lastUndo(); lastUndo=null; document.getElementById('toast').classList.remove('show'); } }
   else if(act==='export-json'){
     try{
       const blob = new Blob([JSON.stringify(S,null,2)],{type:'application/json'});
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
+      const url = URL.createObjectURL(blob), a = document.createElement('a');
       a.href = url; a.download = 'guia_paris_2027_respaldo.json';
-      document.body.appendChild(a); a.click(); document.body.removeChild(a);
-      URL.revokeObjectURL(url);
+      document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
       showToast('Respaldo descargado');
     }catch(e){ showToast('Error al exportar'); }
   }
-  else if(act==='import-json'){
-    document.getElementById('importFile').click();
-  }
+  else if(act==='import-json'){ document.getElementById('importFile').click(); }
   else if(act==='wa-summary'){
     const t = getTotals();
-    const txt = '🇫🇷 *Resumen París 2027*\n'
-      +'Presupuesto: $'+S.budgetUsd.toFixed(0)+' USD\n'
-      +'Gastado: $'+t.totUsd.toFixed(2)+' USD\n'
-      +'Restante: $'+(S.budgetUsd-t.totUsd).toFixed(2)+' USD\n'
-      +'Comida: $'+t.foodUsd.toFixed(2)+' / $'+S.foodBudgetUsd.toFixed(0)+' USD\n'
-      +'Efectivo restante: '+(S.cashInitEur-t.cashSpentEur).toFixed(2)+' €';
+    const txt = '🇫🇷 *Resumen París 2027*\nPresupuesto: $'+S.budgetUsd.toFixed(0)+' USD\nGastado: $'+t.totUsd.toFixed(2)+' USD (Fijos: $'+t.fixedUsd.toFixed(0)+' | Día a día: $'+t.dayUsd.toFixed(2)+')\nDisponible: $'+(S.budgetUsd-t.totUsd).toFixed(2)+' USD';
     window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank','noopener,noreferrer');
   }
 });
@@ -1450,49 +1550,42 @@ document.addEventListener('change', function(ev){
   if(el.id==='importFile' && el.files && el.files[0]){
     const r = new FileReader();
     r.onload = function(){
-      try{
-        const d = JSON.parse(r.result);
-        localStorage.setItem(KEY, JSON.stringify(d));
-        S = loadState(); applyTheme(); renderAll(); showToast('Respaldo importado');
-      }catch(e){ showToast('Archivo JSON inválido'); }
+      try{ localStorage.setItem(KEY, JSON.stringify(JSON.parse(r.result))); S = loadState(); applyTheme(); renderAll(); showToast('Respaldo importado'); }
+      catch(e){ showToast('Archivo JSON inválido'); }
     };
-    r.readAsText(el.files[0]);
-    el.value = '';
-    return;
+    r.readAsText(el.files[0]); el.value = ''; return;
   }
   const b = el.getAttribute('data-bind');
   if(!b) return;
   if(b==='vault'){ S.vault[Number(el.getAttribute('data-idx'))].v = el.value; save(); return; }
-  if(b.indexOf('.')>0){
-    const ps = b.split('.');
-    S[ps[0]][ps[1]] = el.value;
-    save();
-    if(ps[0]==='flight') renderInicio();
-    return;
-  }
+  if(b.indexOf('.')>0){ const ps = b.split('.'); S[ps[0]][ps[1]] = el.value; save(); if(ps[0]==='flight') renderInicio(); return; }
   if(el.getAttribute('data-num')==='1'){
     const v = num(el.value);
     if(b==='rate' && v<=0) return;
-    S[b] = v;
-    save();
-    renderGastos(); renderItinerario(); renderComida();
+    S[b] = v; save(); renderGastos(); renderItinerario(); renderComida();
   }else{
-    S[b] = el.value;
-    save();
-    renderGastos();
+    S[b] = el.value; save(); renderGastos();
   }
 });
 
 document.addEventListener('input', function(ev){
   const el = ev.target;
-  if(el.id==='convE'){
-    const cu = document.getElementById('convU');
-    if(cu) cu.value = (num(el.value)*S.rate).toFixed(2);
-  }else if(el.id==='convU'){
-    const ce = document.getElementById('convE');
-    if(ce) ce.value = (num(el.value)/S.rate).toFixed(2);
-  }else if(el.id==='mAmt' || el.id==='mCur'){
-    updateModalConv();
+  if(el.id==='convE'){ const cu = document.getElementById('convU'); if(cu) cu.value = (num(el.value)*S.rate).toFixed(2); }
+  else if(el.id==='convU'){ const ce = document.getElementById('convE'); if(ce) ce.value = (num(el.value)/S.rate).toFixed(2); }
+  else if(el.id==='mAmt' || el.id==='mCur'){ updateModalConv(); }
+  else if(el.id==='foodSearch'){
+    curFoodQ = el.value;
+    const pos = el.selectionStart;
+    renderComida();
+    const nf = document.getElementById('foodSearch');
+    if(nf){ nf.focus(); try{ nf.setSelectionRange(pos,pos); }catch(e){} }
+  }
+  else if(el.id==='phraseSearch'){
+    curPhraseQ = el.value;
+    const pos = el.selectionStart;
+    renderFrases();
+    const np = document.getElementById('phraseSearch');
+    if(np){ np.focus(); try{ np.setSelectionRange(pos,pos); }catch(e){} }
   }
 });
 
